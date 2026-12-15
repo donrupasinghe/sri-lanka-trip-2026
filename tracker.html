@@ -113,6 +113,8 @@
   ul.flags li{margin:5px 0}
   .rowflex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .savepill{font-size:11.5px;color:var(--muted)}
+  .homebtn{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:13px;font-weight:650;box-shadow:var(--shadow)}
+  .homebtn:hover{border-color:var(--accent);background:#fbfcfb}
   @media (max-width:640px){
     header.hero h1{font-size:20px}
     .bar .nm{width:100px}
@@ -130,6 +132,8 @@
 </head>
 <body>
 <div class="wrap">
+
+  <a href="index.html" class="homebtn">🏠 Home</a>
 
   <header class="hero">
     <h1>🇱🇰 Sri Lanka — Family Trip Tracker <span style="opacity:.8;font-size:15px">· FINAL</span></h1>
@@ -200,6 +204,7 @@
           <option value="USD">USD — US Dollar</option>
           <option value="CAD">CAD — Canadian Dollar</option>
           <option value="LKR">LKR — Sri Lankan Rupee</option>
+          <option value="AUD">AUD — Australian Dollar</option>
         </select>
       </div>
       <div class="fld">
@@ -213,6 +218,10 @@
       <div class="fld">
         <label>1 CAD (C$) = ? USD</label>
         <input id="rateCAD" type="number" step="0.0001">
+      </div>
+      <div class="fld">
+        <label>1 AUD (A$) = ? USD</label>
+        <input id="rateAUD" type="number" step="0.0001">
       </div>
     </div>
     <div class="rateline" id="rateNote"></div>
@@ -233,7 +242,18 @@
       <tbody id="prepaidBody"></tbody>
       <tfoot><tr><td colspan="3" style="text-align:right;font-weight:650">Prepaid flights total</td><td class="num" id="prepaidCAD" style="font-weight:650"></td><td class="num" id="prepaidBase" style="font-weight:650"></td></tr></tfoot>
     </table>
-    <div class="note blue">Qatar Airways round trip, one booking, 3 passengers × C$2,626.42. Depart Toronto Dec 18 (QR768 20:10) → land Colombo Dec 20 01:55; return depart Colombo Jan 2 03:25 → Toronto 14:40. Baggage: 2 × 23 kg checked + 7 kg carry-on each. Outbound Doha connection is a tight <b>1h 45m</b>.</div>
+    <div class="note blue">Qatar Airways round trip, one booking, 3 passengers × C$2,626.42. Depart Toronto Dec 18 (QR768 20:10) → land Colombo Dec 20 01:55; return depart Colombo Jan 2 03:25 → Toronto 14:40. Baggage: 2 × 23 kg checked + 7 kg carry-on each. Outbound Doha connection is a tight <b>1h 45m</b>. <b>Qatar add-ons (Dec 13):</b> seat selection <b>C$844.87</b> (all 3, both ways — now included in the total above) + Alma's birthday cake C$86.00.</div>
+  </section>
+
+  <!-- BOOKED HOTELS & TRANSPORT -->
+  <section class="panel">
+    <h2>🏨 Booked hotels &amp; transport (paid)</h2>
+    <table class="exp prepaid">
+      <thead><tr><th>Dates</th><th>Place</th><th>Booking</th><th style="text-align:right">Paid</th><th style="text-align:right">≈ display</th></tr></thead>
+      <tbody id="bookedBody"></tbody>
+      <tfoot><tr><td colspan="3" style="text-align:right;font-weight:650">Hotels &amp; transport total</td><td class="num" id="bookedPaid" style="font-weight:650"></td><td class="num" id="bookedBase" style="font-weight:650"></td></tr></tfoot>
+    </table>
+    <div class="note blue"><b>ITC Ratnadipa = C$670.88 — paid in full via Expedia.ca</b> (collected by Expedia, refundable until Dec 18; plus a ~US$10/night service fee at the hotel). The other hotels &amp; the driver were paid in <b>AUD</b>; shown here converted to CAD at <b>1 AUD ≈ 0.99 CAD</b> (edit the AUD rate in Settings). Flights are listed separately above.</div>
   </section>
 
   <!-- FLIGHTS, TERMINALS & SEATS -->
@@ -397,6 +417,78 @@
     <div class="note blue">Tip: Sri Lankan "devilled" dishes and kottu are usually spicy — skip those for Zoey &amp; Alma. "Western", "continental", "fried rice (no chilli)", pizza, pasta, grilled chicken, and anything on a kids' menu are the safe words.</div>
   </section>
 
+  <!-- DRIVING LEGS -->
+  <section class="panel">
+    <style>
+      table.legs{width:100%;border-collapse:collapse;margin-top:4px;font-size:13px}
+      table.legs th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}
+      table.legs td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+      table.legs .km{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:var(--ink)}
+      table.legs .tm{font-variant-numeric:tabular-nums;white-space:nowrap}
+      table.legs .toll{font-size:12px;color:var(--muted)}
+      table.legs .tollyes{color:#0a474d;font-weight:650}
+      @media(max-width:640px){table.legs th:nth-child(4),table.legs td:nth-child(4){display:none}}
+    </style>
+    <h2>🚗 Driving legs — distances &amp; times</h2>
+    <div class="note blue" style="margin-top:0">Distances &amp; drive times are Google's current fastest routes (private car, no stops). Sri Lanka has only a handful of expressways (the toll roads) — most of your interior drives are on normal A-roads with no toll option. Add ~30–60 min for breaks, photos and traffic. (On phones the toll column is hidden — the key notes are below the table.)</div>
+    <table class="legs">
+      <thead><tr><th>Leg</th><th>Distance</th><th>Drive time</th><th>Toll road?</th></tr></thead>
+      <tbody>
+        <tr><td>✈️ Airport → Colombo <small>(arrival)</small></td><td class="km">32 km</td><td class="tm">~40 min</td><td class="toll"><span class="tollyes">E03 Airport Expwy (toll)</span> — vs ~1 h+ on the old road</td></tr>
+        <tr><td>Colombo → Kandy</td><td class="km">121 km</td><td class="tm">~3 h 30</td><td class="toll">A1 road — no Kandy expressway yet</td></tr>
+        <tr><td>Kandy → Sigiriya</td><td class="km">90 km</td><td class="tm">~2 h 35</td><td class="toll">no toll road</td></tr>
+        <tr><td>Sigiriya → Trincomalee</td><td class="km">99 km</td><td class="tm">~2 h</td><td class="toll">no toll road</td></tr>
+        <tr><td>Trincomalee → Pasikudah</td><td class="km">109 km</td><td class="tm">~2 h 15</td><td class="toll">no toll road</td></tr>
+        <tr><td>Pasikudah → Polonnaruwa</td><td class="km">70 km</td><td class="tm">~1 h 30</td><td class="toll">no toll road</td></tr>
+        <tr><td>Polonnaruwa → Ella</td><td class="km">171 km</td><td class="tm">~4 h <small>(allow 5–6)</small></td><td class="toll">no toll road — winding hill roads</td></tr>
+        <tr><td>Ella → Colombo (Wattala)</td><td class="km">319 <span style="color:var(--muted);font-weight:400">/ 201</span> km</td><td class="tm">~4 h 55 <span style="color:var(--muted)">/ ~6 h</span></td><td class="toll"><span class="tollyes">Southern Expwy E01 (toll): 319 km, ~4 h 55 — smoother &amp; faster</span>; or direct hill road A4 (no toll): 201 km, ~6 h, winding</td></tr>
+        <tr><td>Wattala → Airport <small>(departure)</small></td><td class="km">24 km</td><td class="tm">~35 min</td><td class="toll"><span class="tollyes">E03 Airport Expwy (toll)</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">Toll-road takeaway: the one leg where it really matters is <b>Ella → Colombo</b> — the <b>Southern Expressway (E01) is longer in km but about an hour faster and far smoother</b> than the twisty Ratnapura hill road, so it's well worth the toll on your long last drive. The short airport runs also use the toll expressway (E03). Everything in the cultural triangle (Kandy → Sigiriya → Trinco → Pasikudah → Polonnaruwa) has no expressway at all.</div>
+  </section>
+
+  <!-- TRAVELLER TIPS -->
+  <section class="panel">
+    <style>
+      .tip{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff}
+      .tip h4{margin:0 0 5px;font-size:13.5px}
+      .tip .g,.tip .w{font-size:13px;margin:4px 0;display:flex;gap:7px;align-items:flex-start}
+      .tip .g span,.tip .w span{flex:1}
+    </style>
+    <h2>💬 What travellers say — good &amp; watch-outs</h2>
+    <div class="note blue" style="margin-top:0">A few quick traveller notes per stop — what's worth doing and what to watch for — gathered from recent travel guides &amp; reviews.</div>
+
+    <div class="tip"><h4>🏙️ Colombo</h4>
+      <div class="g">👍 <span>Gangaramaya Temple, Galle Face Green at sunset (street food — try isso vadai), Pettah markets &amp; the Red Mosque, Lotus Tower; easy malls &amp; dining for a relaxed first and last day.</span></div>
+      <div class="w">⚠️ <span>It's a busy city, not a beach — traffic is heavy and Pettah is chaotic. Treat it as a comfortable base to recover, not a sightseeing highlight.</span></div>
+    </div>
+    <div class="tip"><h4>⛰️ Kandy</h4>
+      <div class="g">👍 <span>Temple of the Sacred Tooth — aim for the evening <i>puja</i> (~6:30 pm) when the drums play and the inner doors open. Also Kandy Lake, the cultural dance show, and the Bahirawakanda Buddha viewpoint.</span></div>
+      <div class="w">⚠️ <span>Strict temple dress code (shoulders &amp; knees covered, shoes off). It gets very crowded and the relic itself isn't on view. Town traffic is slow — don't over-pack the day.</span></div>
+    </div>
+    <div class="tip"><h4>🪨 Sigiriya / Dambulla</h4>
+      <div class="g">👍 <span>Iconic rock climb with the frescoes &amp; Lion's Paw; the Dambulla cave temples; and <b>Pidurangala Rock</b> gives the best photo <i>of</i> Sigiriya — cheaper, quieter, often the better family climb.</span></div>
+      <div class="w">⚠️ <span>~1,200 exposed steps — go about 7 am or late afternoon to dodge heat and crowds. Foreigner ticket is pricey (~US$30+). Not ideal for anyone uneasy with heights/narrow stairs.</span></div>
+    </div>
+    <div class="tip"><h4>🏖️ Trincomalee · Uppuveli</h4>
+      <div class="g">👍 <span>Koneswaram Temple on Swami Rock, Fort Frederick with its tame deer, the long Uppuveli/Nilaveli beaches, and Kanniya hot springs.</span></div>
+      <div class="w">⚠️ <span>Late December is off-season here (NE monsoon) — the sea can be rough and some beach spots quiet. Pigeon Island snorkelling is really a May–Sept activity. Dress modestly at the temple.</span></div>
+    </div>
+    <div class="tip"><h4>🌴 Pasikudah</h4>
+      <div class="g">👍 <span>A calm, shallow, reef-protected bay — one of the safest, easiest swims in Sri Lanka and perfect for Zoey. Quiet Kalkudah beach is right next door.</span></div>
+      <div class="w">⚠️ <span>December is the monsoon tail, so expect some cloud/wind and the odd patch of seaweed. Little dining outside the resorts; water sports are seasonal.</span></div>
+    </div>
+    <div class="tip"><h4>🛕 Polonnaruwa</h4>
+      <div class="g">👍 <span>A superb, compact UNESCO ancient city — the Gal Vihara rock Buddhas, the Vatadage and the Quadrangle. Best explored by bicycle at an easy pace.</span></div>
+      <div class="w">⚠️ <span>Very hot and shadeless by midday — start early or go late, and carry water &amp; a hat. Covered shoulders/knees at the shrines, watch for cheeky monkeys, allow ~3 hours.</span></div>
+    </div>
+    <div class="tip"><h4>🚂 Ella</h4>
+      <div class="g">👍 <span>Little Adam's Peak (easy ~45-min climb, huge views), the Nine Arch Bridge, Ravana Falls, tea-country walks and chilled cafés — the family's prettiest, most relaxed stop.</span></div>
+      <div class="w">⚠️ <span>Nine Arch gets busy — it's nicest early; if you want the train crossing, check times and stay off the tracks. Ella town is touristy &amp; buzzy, evenings are cool (bring a layer), and the longer Ella Rock hike needs an early start or a guide.</span></div>
+    </div>
+  </section>
+
   <!-- DAYS -->
   <section class="panel">
     <div class="rowflex">
@@ -434,7 +526,7 @@ const CATS = [
 const catColor = k => (CATS.find(c=>c.k===k)||CATS[6]).c;
 
 /* ---------- Default rates (mid-market, ~Dec 2026) ---------- */
-const DEFAULT_RATES = { LKR:0.00331, CAD:0.715, USD:1 };
+const DEFAULT_RATES = { LKR:0.00331, CAD:0.715, USD:1, AUD:0.703 };
 const RATE_DATE = "Dec 15, 2026";
 
 /* ---------- See, eat & stay by stop (tap name for Google Maps) ---------- */
@@ -585,7 +677,21 @@ const SEED_DAYS = [
 ];
 
 const PREPAID = [
-  {date:"Dec 18 → Jan 2", flight:"Toronto ⇄ Colombo · Qatar Airways (QR768/658 · QR659/767)", who:"All 3", cad:7879.26}
+  {date:"Dec 18 → Jan 2", flight:"Toronto ⇄ Colombo · Qatar Airways (QR768/658 · QR659/767)", who:"All 3", cad:7879.26},
+  {date:"Dec 13 (add-on)", flight:"Seat selection — all 3, both ways (Qatar add-on)", who:"All 3", cad:844.87}
+];
+
+// Paid hotel & transport costs. cur = the currency actually paid (CAD or AUD); display converts to the chosen currency.
+const BOOKED = [
+  {date:"Dec 20–22", place:"Colombo", hotel:"ITC Ratnadipa — Expedia, paid in full", cat:"Lodging", leg:"col", cur:"CAD", amt:670.88},
+  {date:"Dec 22",    place:"Kandy", hotel:"360 View by Queens", cat:"Lodging", leg:"tour", cur:"AUD", amt:115.38},
+  {date:"Dec 23",    place:"Sigiriya", hotel:"Cassendra Resort", cat:"Lodging", leg:"tour", cur:"AUD", amt:169.68},
+  {date:"Dec 24–25", place:"Trincomalee", hotel:"Uppuveli Beach Hotel", cat:"Lodging", leg:"tour", cur:"AUD", amt:2702.49},
+  {date:"Dec 26",    place:"Pasikudah", hotel:"Amaya Beach Resort", cat:"Lodging", leg:"tour", cur:"AUD", amt:340.00},
+  {date:"Dec 27",    place:"Polonnaruwa", hotel:"Agbo Hotel", cat:"Lodging", leg:"tour", cur:"AUD", amt:109.28},
+  {date:"Dec 28–29", place:"Ella", hotel:"Misty Hills", cat:"Lodging", leg:"tour", cur:"AUD", amt:380.00},
+  {date:"Dec 30–Jan 1", place:"Colombo (Wattala)", hotel:"Pegasus Reef Hotel", cat:"Lodging", leg:"col", cur:"AUD", amt:500.00},
+  {date:"Whole trip", place:"All stops", hotel:"Private driver & transport", cat:"Transport", leg:"tour", cur:"AUD", amt:904.98}
 ];
 
 const START = new Date(2026,11,20); // Dec 20 2026
@@ -593,12 +699,12 @@ const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const COUNTRY_NAME={col:"Colombo",tour:"The tour",tr:"Transit"};
 const FLAG={col:"🏙 Colombo",tour:"🛕 Tour",tr:"✈️ Transit"};
-const CUR_SYMBOL={LKR:"Rs ",CAD:"C$",USD:"$"};
+const CUR_SYMBOL={LKR:"Rs ",CAD:"C$",USD:"$",AUD:"A$"};
 
 /* ---------- State ---------- */
 let state = null;
 const LS_KEY = "rup_srilanka_tracker_final";
-const SEED_VERSION = 6;
+const SEED_VERSION = 7;
 
 function freshState(){
   const days = SEED_DAYS.map((d,i)=>{
@@ -613,7 +719,7 @@ function freshState(){
       notes:d.notes||""
     };
   });
-  return { baseCur:"USD", budget:"", rates:{...DEFAULT_RATES}, prepaid:PREPAID.map(p=>({...p})), tried:{}, seedVer:SEED_VERSION, days };
+  return { baseCur:"CAD", budget:"", rates:{...DEFAULT_RATES}, prepaid:PREPAID.map(p=>({...p})), tried:{}, seedVer:SEED_VERSION, days };
 }
 
 function load(){
@@ -628,6 +734,8 @@ function mergeMissing(){
   if(!state.days) state.days=freshState().days;
   if(state.baseCur==null) state.baseCur="USD";
   if(!state.tried) state.tried={};
+  if(state.rates.AUD==null) state.rates.AUD=DEFAULT_RATES.AUD;
+  if(state.seedVer!==SEED_VERSION){ state.baseCur="CAD"; state.seedVer=SEED_VERSION; }
   state.days.forEach((d,i)=>{ if(d.zone===undefined && SEED_DAYS[i]) d.zone=SEED_DAYS[i].z||null; if(d.hotel===undefined && SEED_DAYS[i]) d.hotel=SEED_DAYS[i].hotel||""; });
 }
 function save(){
@@ -649,16 +757,19 @@ function fmtBase2(usd){
 /* ---------- Totals ---------- */
 function dayTotalUSD(day){ return day.exps.reduce((s,e)=>s+toUSD(e.amt,e.cur),0); }
 function prepaidUSD(){ return state.prepaid.reduce((s,p)=>s+toUSD(p.cad,"CAD"),0); }
+function bookedUSD(){ return BOOKED.reduce((s,b)=>s+toUSD(b.amt,b.cur),0); }
 function groundUSD(){ return state.days.reduce((s,d)=>s+dayTotalUSD(d),0); }
 function catTotals(){
   const m={}; CATS.forEach(c=>m[c.k]=0);
   state.days.forEach(d=>d.exps.forEach(e=>{ m[e.cat]=(m[e.cat]||0)+toUSD(e.amt,e.cur); }));
+  BOOKED.forEach(b=>{ m[b.cat]=(m[b.cat]||0)+toUSD(b.amt,b.cur); });
   m["Flights"]=(m["Flights"]||0)+prepaidUSD();
   return m;
 }
 function legTotals(){
   const m={Colombo:0,"The tour":0,Transit:0};
   state.days.forEach(d=>{ m[COUNTRY_NAME[d.country]]+=dayTotalUSD(d); });
+  BOOKED.forEach(b=>{ m[COUNTRY_NAME[b.leg]]+=toUSD(b.amt,b.cur); });
   m.Transit+=prepaidUSD();
   return m;
 }
@@ -689,16 +800,17 @@ function renderHotels(){
 }
 
 function renderSummary(){
-  const ground=groundUSD(), pre=prepaidUSD(), total=ground+pre;
+  const ground=groundUSD(), pre=prepaidUSD(), booked=bookedUSD(), total=ground+pre+booked;
   const budgetBaseNum=parseFloat(state.budget)||0;
   const budgetUSD=budgetBaseNum*(state.rates[state.baseCur]||1);
   const remainUSD=budgetUSD-total;
   const nDays=state.days.length;
   const cards=[
-    {lab:"Total spend",val:fmtBase(total),sub:state.baseCur},
-    {lab:"On the ground",val:fmtBase(ground),sub:"food, stays, activities…"},
-    {lab:"Prepaid flights",val:fmtBase(pre),sub:"Qatar Airways ×3"},
-    {lab:"Avg / day",val:fmtBase(ground/(nDays||1)),sub:"ground only"},
+    {lab:"Total trip cost",val:fmtBase(total),sub:state.baseCur},
+    {lab:"Flights",val:fmtBase(pre),sub:"Qatar Airways ×3 (incl. seats)"},
+    {lab:"Hotels & transport",val:fmtBase(booked),sub:"booked & paid"},
+    {lab:"On the ground (logged)",val:fmtBase(ground),sub:"food, extras, activities"},
+    {lab:"Avg / day",val:fmtBase(ground/(nDays||1)),sub:"logged only"},
   ];
   if(budgetBaseNum>0){
     cards.push({lab:"Budget left",val:fmtBase(remainUSD),sub:remainUSD<0?"over budget":"remaining",neg:remainUSD<0});
@@ -736,8 +848,22 @@ function renderPrepaid(){
   document.getElementById("prepaidBase").textContent=fmtBase(prepaidUSD());
 }
 
+function renderBooked(){
+  const tb=document.getElementById("bookedBody"); if(!tb) return;
+  tb.innerHTML=BOOKED.map(b=>
+    `<tr>
+      <td style="white-space:nowrap">${b.date}</td>
+      <td>${escapeHtml(b.place)}</td>
+      <td class="tag-who">${escapeHtml(b.hotel)}</td>
+      <td class="num">${CUR_SYMBOL[b.cur]}${(b.amt).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+      <td class="num">${fmtBase(toUSD(b.amt,b.cur))}</td>
+    </tr>`).join("");
+  document.getElementById("bookedPaid").textContent="mixed";
+  document.getElementById("bookedBase").textContent=fmtBase(bookedUSD());
+}
+
 function curOptions(sel){
-  return ["LKR","CAD","USD"].map(c=>`<option value="${c}" ${c===sel?"selected":""}>${CUR_SYMBOL[c].trim()} ${c}</option>`).join("");
+  return ["LKR","CAD","USD","AUD"].map(c=>`<option value="${c}" ${c===sel?"selected":""}>${CUR_SYMBOL[c].trim()} ${c}</option>`).join("");
 }
 function catOptions(sel){
   return CATS.map(c=>`<option value="${c.k}" ${c.k===sel?"selected":""}>${c.e} ${c.k}</option>`).join("");
@@ -843,12 +969,13 @@ function renderRatesUI(){
   document.getElementById("budget").value=state.budget;
   document.getElementById("rateLKR").value=state.rates.LKR;
   document.getElementById("rateCAD").value=state.rates.CAD;
+  document.getElementById("rateAUD").value=state.rates.AUD;
   const usdPerLKR=state.rates.LKR, usdPerCAD=state.rates.CAD;
   document.getElementById("rateNote").innerHTML=
     `Defaults as of ${RATE_DATE} (mid-market): 1 USD ≈ Rs ${(1/usdPerLKR).toFixed(1)} · C$${(1/usdPerCAD).toFixed(4)}. Edit anytime — all conversions update instantly.`;
 }
 
-function renderAll(){ renderCountdown(); renderRatesUI(); renderSummary(); renderHotels(); renderPrepaid(); renderSeeGuide(); renderDays(); }
+function renderAll(){ renderCountdown(); renderRatesUI(); renderSummary(); renderHotels(); renderPrepaid(); renderBooked(); renderSeeGuide(); renderDays(); }
 
 /* ---------- Events ---------- */
 function toggleDay(el){ el.parentElement.classList.toggle("open"); }
@@ -899,7 +1026,7 @@ function commit(rerenderDays=true){
 /* settings inputs */
 document.getElementById("baseCur").addEventListener("change",e=>{state.baseCur=e.target.value;commit();});
 document.getElementById("budget").addEventListener("input",e=>{state.budget=e.target.value;save();renderSummary();});
-["rateLKR","rateCAD"].forEach(id=>{
+["rateLKR","rateCAD","rateAUD"].forEach(id=>{
   document.getElementById(id).addEventListener("input",e=>{
     const cur=id.replace("rate",""); state.rates[cur]=parseFloat(e.target.value)||0; commit();
   });
