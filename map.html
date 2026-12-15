@@ -17,6 +17,7 @@
     background:var(--sand);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
   .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
   header{background:linear-gradient(150deg,var(--ocean) 0%,var(--ocean-d) 60%,#062e33 100%);
     color:#fff;padding:46px 0 40px;position:relative;overflow:hidden}
   header::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;
@@ -28,16 +29,19 @@
   .navchips a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
     padding:6px 14px;border-radius:20px;font-size:13.5px;color:#eafaf9;text-decoration:none;transition:.15s}
   .navchips a:hover{background:var(--gold);color:#3a2600;border-color:var(--gold)}
+
   section{padding:34px 0 6px}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .sec-head .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
   .sec-head h2{font-size:26px;color:var(--ocean-d)}
   .sec-head .hint{color:var(--muted);font-size:14px;margin-left:auto}
+
   .dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .dish{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow);
     border-top:3px solid var(--gold)}
   .dish h3{font-size:16px;color:var(--ocean-d);margin-bottom:4px}
   .dish p{font-size:13px;color:var(--muted)}
+
   .dest{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
     box-shadow:var(--shadow);margin-bottom:24px}
   .dest .banner{padding:16px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -63,8 +67,10 @@
   .block li span{color:var(--muted);font-size:13px}
   .tipbar{font-size:13px;color:var(--muted);padding:10px 20px;background:#faf7f0;border-top:1px solid var(--line)}
   .tipbar b{color:var(--sunset)}
+
   footer{padding:26px 0 50px;color:var(--muted);font-size:12.5px}
   footer .note{max-width:720px}
+
   @media(max-width:760px){
     header h1{font-size:31px}
     .dishes{grid-template-columns:1fr 1fr}
@@ -74,27 +80,34 @@
 </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
-    <div class="eyebrow">Final Itinerary · See, Eat &amp; Stay</div>
+    <div class="eyebrow">Final Itinerary &middot; See, Eat &amp; Stay</div>
     <h1>Sri Lanka — What to See &amp; Eat</h1>
     <p class="subtitle">Your finalized route, stop by stop, with your booked hotel, the best sights and where to eat, and a live map for each place. Dec 20, 2026 – Jan 2, 2027.</p>
     <div class="navchips" id="nav"></div>
   </div>
 </header>
+
 <div class="wrap">
+
   <section id="dishes">
     <div class="sec-head"><span class="dot"></span><h2>The Sri Lankan food bucket list</h2><span class="hint">Try these anywhere</span></div>
     <div class="dishes" id="dishgrid"></div>
   </section>
+
   <section id="stops">
     <div class="sec-head"><span class="dot"></span><h2>Stop by stop</h2><span class="hint">In travel order</span></div>
     <div id="dests"></div>
   </section>
+
 </div>
+
 <footer>
-  <div class="wrap"><p class="note">Sri Lanka See, Eat &amp; Stay (Final) · Hotels are your bookings; sights &amp; restaurants compiled from current travel guides. Maps are live Google Maps embeds — tap through for directions. Late-December note: the east coast (Trincomalee, Pasikudah) is in the NE-monsoon season, so sea conditions can be rough; the sheltered Pasikudah bay usually stays swimmable.</p></div>
+  <div class="wrap"><p class="note">Sri Lanka See, Eat &amp; Stay (Final) &middot; Hotels are your bookings; sights &amp; restaurants compiled from current travel guides. Maps are live Google Maps embeds — tap through for directions. Late-December note: the east coast (Trincomalee, Pasikudah) is in the NE-monsoon season, so sea conditions can be rough; the sheltered Pasikudah bay usually stays swimmable.</p></div>
 </footer>
+
 <script>
   const dishes = [
     ["Rice &amp; curry","Rice with 5–8 small curries, pol sambol &amp; papadam."],
@@ -108,7 +121,9 @@
   ];
   document.getElementById("dishgrid").innerHTML = dishes.map(d=>
     `<div class="dish"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join("");
+
   function gmaps(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
+
   const dests = [
     {
       id:"colombo", color:"#0d5c63", when:"20–21 Dec &amp; 30 Dec–1 Jan",
@@ -242,7 +257,9 @@
       tip:"Cool evenings — bring a light jacket. You arrive after a long hill drive on the 28th, so save the big hikes for a fresh morning."
     }
   ];
-  document.getElementById("nav").innerHTML = dests.map(d=>`<a href="#${d.id}">${d.name}</a>`).join("");
+
+  document.getElementById("nav").innerHTML = '<a href="index.html" style="background:rgba(244,184,96,.22);border-color:rgba(244,184,96,.5)">🏠 Home</a>' + dests.map(d=>`<a href="#${d.id}">${d.name}</a>`).join("");
+
   document.getElementById("dests").innerHTML = dests.map(d=>{
     const seeLis = d.see.map(s=>`<li><b>${s[0]}</b> — <span>${s[1]}</span></li>`).join("");
     const eatLis = d.eat.map(s=>`<li><b>${s[0]}</b> — <span>${s[1]}</span></li>`).join("");
