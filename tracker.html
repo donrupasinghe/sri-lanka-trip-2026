@@ -136,7 +136,6 @@
     <div class="sub">Dec 20, 2026 – Jan 2, 2027 · 14 days · Colombo → Kandy → Sigiriya → Trincomalee → Pasikudah → Polonnaruwa → Ella → Colombo · hotels booked · open any day for the plan, see &amp; eat, and expenses</div>
     <div class="who">
       <span class="chip">👨 Don</span>
-      <span class="chip">🧑 Adrian</span>
       <span class="chip">🧑 Alma</span>
       <span class="chip">🧒 Zoey</span>
       <span class="chip">Qatar Airways</span>
@@ -144,6 +143,7 @@
     <div class="countdown" id="countdown"></div>
   </header>
 
+  <!-- FINAL NOTES -->
   <section class="panel">
     <h2>✅ Final itinerary — my notes &amp; flags</h2>
     <ul class="flags">
@@ -152,10 +152,11 @@
       <li><b>East-coast weather is the one real risk.</b> Trinco &amp; Pasikudah (Dec 24–26) are in the tail of the NE monsoon — seas can be rough and the snorkelling on the 25th may be limited. Pasikudah's shallow bay handles it better than most; keep a relatives/indoor backup for Christmas.</li>
       <li><b>Two long hill drives:</b> Polonnaruwa→Ella (28th, ~5–6 h) and Ella→Colombo (30th, ~5–6 h). Leave right after breakfast both days.</li>
       <li><b>Ending at Pegasus Reef (Wattala)</b> is a smart airport-side base for the 3:25 AM departure — but confirm a <b>late checkout on Jan 1</b>, since you keep the room until ~midnight.</li>
-      <li><b>Flights match:</b> land Colombo ~01:55 on Dec 20, depart 03:25 on Jan 2.</li>
+      <li><b>Flights match:</b> land Colombo ~01:55 on Dec 20, depart 03:25 on Jan 2. You leave Toronto in a few days (QR768, Dec 18 20:10).</li>
     </ul>
   </section>
 
+  <!-- SUMMARY -->
   <section class="panel">
     <div class="rowflex">
       <h2 style="margin:0">Trip summary</h2>
@@ -172,6 +173,7 @@
     </div>
   </section>
 
+  <!-- HOTELS -->
   <section class="panel">
     <h2>🏨 Your booked hotels</h2>
     <table class="exp">
@@ -181,12 +183,14 @@
     <div style="font-size:12px;color:var(--muted);margin-top:8px">Tap a hotel to open it in Google Maps.</div>
   </section>
 
+  <!-- SEE & EAT GUIDE -->
   <section class="panel">
     <h2>🍛 Places to see &amp; eat (per stop)</h2>
     <div style="font-size:12.5px;color:var(--muted);margin:-4px 0 4px">Grouped by stop — tap a group to open. Your booked hotel is marked. Tap a name for Google Maps · tick a box once done.</div>
     <div id="seGuide"></div>
   </section>
 
+  <!-- CONTROLS -->
   <section class="panel">
     <h2>Settings &amp; exchange rates</h2>
     <div class="controls">
@@ -221,6 +225,7 @@
     </div>
   </section>
 
+  <!-- PREPAID -->
   <section class="panel">
     <h2>✈️ Prepaid flights (booked)</h2>
     <table class="exp prepaid">
@@ -228,9 +233,171 @@
       <tbody id="prepaidBody"></tbody>
       <tfoot><tr><td colspan="3" style="text-align:right;font-weight:650">Prepaid flights total</td><td class="num" id="prepaidCAD" style="font-weight:650"></td><td class="num" id="prepaidBase" style="font-weight:650"></td></tr></tfoot>
     </table>
-    <div class="note blue">Qatar Airways round trip, one booking, 4 passengers × C$2,626.42. Depart Toronto Dec 18 (QR768 20:10) → land Colombo Dec 20 01:55; return depart Colombo Jan 2 03:25 → Toronto 14:40. Baggage: 2 × 23 kg checked + 7 kg carry-on each. Outbound Doha connection is a tight <b>1h 45m</b>.</div>
+    <div class="note blue">Qatar Airways round trip, one booking, 3 passengers × C$2,626.42. Depart Toronto Dec 18 (QR768 20:10) → land Colombo Dec 20 01:55; return depart Colombo Jan 2 03:25 → Toronto 14:40. Baggage: 2 × 23 kg checked + 7 kg carry-on each. Outbound Doha connection is a tight <b>1h 45m</b>.</div>
   </section>
 
+  <!-- FLIGHTS, TERMINALS & SEATS -->
+  <section class="panel">
+    <style>
+      .seatwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+      @media(max-width:640px){.seatwrap{grid-template-columns:1fr}}
+      .legcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#fbfcfb,#f4f8f6)}
+      .legcard .leg-h{font-weight:700;font-size:14px}
+      .legcard .leg-s{font-size:12px;color:var(--muted);margin:2px 0 10px}
+      .term{display:inline-block;font-size:11px;font-weight:700;color:#0a474d;background:#eef5f6;border:1px solid #cfe3e6;border-radius:999px;padding:2px 8px;margin:0 4px 4px 0}
+      .seatrow{display:flex;align-items:flex-end;gap:7px;margin-top:8px}
+      .seatrow .aisle{width:16px;flex:none;align-self:stretch;border-left:2px dashed #cdd6d2;margin:6px 0}
+      .seat{width:62px;flex:none;border-radius:10px 10px 7px 7px;padding:7px 4px 6px;text-align:center;border:1px solid var(--line);background:#fff}
+      .seat.win{border-color:#8fbfc4;box-shadow:inset 0 0 0 2px #e4f0f1}
+      .seat.ais{border-color:#e6c48c;box-shadow:inset 0 0 0 2px #fbf0dc}
+      .seat .occ{font-size:17px;line-height:1.1}
+      .seat .nm{font-size:11px;font-weight:700;margin-top:1px}
+      .seat .no{font-size:13px;font-weight:700;color:var(--accent);margin-top:2px;font-variant-numeric:tabular-nums}
+      .seat .pos{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-top:1px}
+      .seatlegend{font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;gap:12px}
+      .seatlegend b{color:var(--ink)}
+      .dot{display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:middle;margin-right:4px}
+    </style>
+    <h2>✈️ Flights, terminals &amp; seats</h2>
+    <div class="note blue" style="margin-top:0">
+      <b>Terminals:</b>
+      <span class="term">Toronto YYZ · Terminal 3</span>
+      <span class="term">Doha (Hamad) · single terminal</span>
+      <span class="term">Colombo CMB · Terminal 1</span>
+      <br>Check in ~3 h before each international departure. Your Toronto→Doha→Colombo connection in Doha is a tight <b>1h 45m</b> — stay near the gate.
+    </div>
+
+    <div class="subh" style="margin-top:14px">🛫 Outbound · Dec 18 (lands Colombo Dec 20, 01:55)</div>
+    <div class="seatwrap">
+      <div class="legcard">
+        <div class="leg-h">QR768 · Toronto → Doha</div>
+        <div class="leg-s">Dec 18, 20:10 · long-haul (extra-legroom seats) · Row 15</div>
+        <div class="seatrow">
+          <div class="seat win"><div class="occ">🧒</div><div class="nm">Zoey</div><div class="no">15A</div><div class="pos">Window</div></div>
+          <div class="seat"><div class="occ">🧑</div><div class="nm">Alma</div><div class="no">15B</div><div class="pos">Middle</div></div>
+          <div class="seat ais"><div class="occ">👨</div><div class="nm">Don</div><div class="no">15C</div><div class="pos">Aisle</div></div>
+          <div class="aisle"></div>
+        </div>
+      </div>
+      <div class="legcard">
+        <div class="leg-h">QR658 · Doha → Colombo</div>
+        <div class="leg-s">connects in Doha · Row 32</div>
+        <div class="seatrow">
+          <div class="seat win"><div class="occ">🧒</div><div class="nm">Zoey</div><div class="no">32A</div><div class="pos">Window</div></div>
+          <div class="seat"><div class="occ">🧑</div><div class="nm">Alma</div><div class="no">32B</div><div class="pos">Middle</div></div>
+          <div class="seat ais"><div class="occ">👨</div><div class="nm">Don</div><div class="no">32C</div><div class="pos">Aisle</div></div>
+          <div class="aisle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subh" style="margin-top:16px">🛬 Return · Jan 2 (depart Colombo 03:25, land Toronto 14:40)</div>
+    <div class="seatwrap">
+      <div class="legcard">
+        <div class="leg-h">QR659 · Colombo → Doha</div>
+        <div class="leg-s">Jan 2, 03:25 · centre section (no window on this leg) · Row 41</div>
+        <div class="seatrow">
+          <div class="aisle"></div>
+          <div class="seat ais"><div class="occ">👨</div><div class="nm">Don</div><div class="no">41D</div><div class="pos">Aisle</div></div>
+          <div class="seat"><div class="occ">🧑</div><div class="nm">Alma</div><div class="no">41E</div><div class="pos">Middle</div></div>
+          <div class="seat"><div class="occ">🧒</div><div class="nm">Zoey</div><div class="no">41F</div><div class="pos">Centre</div></div>
+          <div class="aisle"></div>
+        </div>
+      </div>
+      <div class="legcard">
+        <div class="leg-h">QR767 · Doha → Toronto</div>
+        <div class="leg-s">long-haul (extra-legroom seats) · Row 12 · 🎂 Alma's birthday cake on board</div>
+        <div class="seatrow">
+          <div class="seat win"><div class="occ">🧒</div><div class="nm">Zoey</div><div class="no">12A</div><div class="pos">Window</div></div>
+          <div class="seat"><div class="occ">🧑</div><div class="nm">Alma</div><div class="no">12B</div><div class="pos">Middle</div></div>
+          <div class="seat ais"><div class="occ">👨</div><div class="nm">Don</div><div class="no">12C</div><div class="pos">Aisle</div></div>
+          <div class="aisle"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seatlegend">
+      <span><span class="dot" style="background:#8fbfc4"></span><b>Window</b> — Zoey</span>
+      <span><span class="dot" style="background:#e6c48c"></span><b>Aisle</b> — Don</span>
+      <span><span class="dot" style="background:#e6e3d8"></span>Middle — Alma</span>
+    </div>
+    <div class="note" style="margin-top:12px">You're booked as one family block of three on every leg (seats confirmed Dec 13). This map puts <b>Zoey at the window</b> and <b>Don on the aisle</b> as you asked — on the Colombo→Doha leg the booked seats are in the centre section, so there's no window on that short hop. To change the official seat names, use <b>Manage Booking</b> on qatarairways.com.</div>
+  </section>
+
+  <!-- HOTELS -->
+  <section class="panel">
+    <style>
+      .hlist{display:grid;gap:9px;margin-top:2px}
+      .hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:linear-gradient(180deg,#fbfcfb,#f4f8f6)}
+      .hrow .hn{font-weight:700;font-size:14px}
+      .hrow .hn a{color:var(--accent);text-decoration:none}
+      .hrow .hn a:hover{text-decoration:underline}
+      .hrow .hn small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;letter-spacing:.2px}
+      .hrow .hd{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+      .food .fstop{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#fff}
+      .food .fstop h4{margin:0 0 4px;font-size:13.5px}
+      .food .fstop h4 .fd{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:6px}
+      .food .fstop p{margin:3px 0 0;font-size:13px}
+      .food .fstop .pick{font-weight:650;color:var(--accent)}
+    </style>
+    <h2>🏨 Where we're staying (booked hotels)</h2>
+    <div class="hlist">
+      <div class="hrow"><div class="hn"><a href="https://www.itchotels.com/in/en/itcratnadipa-colombo" target="_blank" rel="noopener">ITC Ratnadipa (Luxury Collection)</a><small>Colombo · arrival + birthday</small></div><div class="hd">Dec 20–21</div></div>
+      <div class="hrow"><div class="hn"><a href="https://www.booking.com/hotel/lk/queens-mount.html" target="_blank" rel="noopener">Queens Mount Hotel</a><small>Kandy</small></div><div class="hd">Dec 22</div></div>
+      <div class="hrow"><div class="hn"><a href="https://www.lakpura.com/stays/sri-lanka/sigiriya/cassandra-culture-resort" target="_blank" rel="noopener">Cassandra Culture Resort</a><small>Sigiriya</small></div><div class="hd">Dec 23</div></div>
+      <div class="hrow"><div class="hn"><a href="https://ca.hotels.com/ho3933598752/uppuveli-beach-resort-by-aathi" target="_blank" rel="noopener">Uppuveli Beach Resort</a><small>Trincomalee (Uppuveli)</small></div><div class="hd">Dec 24–25</div></div>
+      <div class="hrow"><div class="hn"><a href="https://amayaresorts.com/amayabeach" target="_blank" rel="noopener">Amaya Beach Resort</a><small>Pasikudah</small></div><div class="hd">Dec 26</div></div>
+      <div class="hrow"><div class="hn"><a href="https://www.booking.com/hotel/lk/agbo.html" target="_blank" rel="noopener">Agbo Hotel</a><small>Polonnaruwa</small></div><div class="hd">Dec 27</div></div>
+      <div class="hrow"><div class="hn"><a href="https://www.hotels.com/ho548156/misty-hills-ella-resort-ella-sri-lanka" target="_blank" rel="noopener">Misty Hills Ella Resort</a><small>Ella</small></div><div class="hd">Dec 28–29</div></div>
+      <div class="hrow"><div class="hn"><a href="https://www.hotels.com/ho276083/pegasus-reef-hotel-wattala-sri-lanka" target="_blank" rel="noopener">Pegasus Reef Hotel</a><small>Colombo / Wattala · airport side</small></div><div class="hd">Dec 30 – Jan 1</div></div>
+    </div>
+    <div class="note blue">Tap a hotel to open its page. Remember to <b>confirm a late checkout at Pegasus Reef on Jan 1</b> — you keep the room until the ~midnight airport run.</div>
+  </section>
+
+  <!-- WESTERN / KID-FRIENDLY FOOD -->
+  <section class="panel food">
+    <h2>🍔 Western &amp; kid-friendly food — for Zoey &amp; Alma</h2>
+    <div class="note" style="margin-top:0">Zoey and Alma prefer <b>Western / Canadian-style food</b> over spicy Sri Lankan curry. Good news: every hotel here does a <b>Western breakfast</b> (eggs, toast, fruit, pancakes) and will make <b>plain grilled chicken, fried rice, pasta, fries or pizza with no chilli</b> on request — just ask for it "not spicy / mild." Below are the easiest Western spots at each stop.</div>
+
+    <div class="fstop">
+      <h4>🏙️ Colombo <span class="fd">Dec 20–21 &amp; Dec 30–Jan 1 (Wattala)</span></h4>
+      <p>Lots of choice. <span class="pick">TGI Fridays</span> (burgers, chicken fingers, kids' menu), <span class="pick">The Sandwich Factory</span> (American diner + kids' section + play area + milkshakes), <span class="pick">Il Ponte</span> at the Hilton (pizza &amp; pasta — plain margherita for Zoey), and <span class="pick">The Cakery</span> (bagels, quiches, cakes). The big malls (One Galle Face, Colombo City Centre) have Western food courts — the safest bet with a picky eater.</p>
+    </div>
+
+    <div class="fstop">
+      <h4>⛰️ Kandy <span class="fd">Dec 22</span></h4>
+      <p><span class="pick">Empire Café</span> (near the Temple — pasta, sandwiches, salads, chocolate cake) is the best fit. Also <span class="pick">White House</span> (Western menu + bakery café) and <span class="pick">Slightly Chilled</span> (burgers, sandwiches, steak &amp; chips — more of an evening spot).</p>
+    </div>
+
+    <div class="fstop">
+      <h4>🪨 Sigiriya / Dambulla <span class="fd">Dec 23</span></h4>
+      <p>Western spots are thin here. Easiest is to eat at <span class="pick">Cassandra Culture Resort</span> (order pizza, fried rice, grilled chicken, chips). In Dambulla, modern café-restaurants do pancakes, bangers &amp; mash and coffee/cake. Carry a few familiar snacks for Zoey on this long sightseeing day.</p>
+    </div>
+
+    <div class="fstop">
+      <h4>🏖️ Trincomalee · Uppuveli <span class="fd">Dec 24–25</span></h4>
+      <p>Uppuveli beach-road cafés serve <span class="pick">pizza, pasta and fries</span> alongside <span class="pick">fresh grilled seafood BBQ</span> (pick your fish/prawns — grilled, not curried, is very kid-friendly). The resort restaurant is the no-fuss option for dinner; ask for grilled chicken &amp; chips for Zoey.</p>
+    </div>
+
+    <div class="fstop">
+      <h4>🌴 Pasikudah <span class="fd">Dec 26</span></h4>
+      <p><span class="pick">Amaya Beach Resort</span> is a full resort — its buffet &amp; à-la-carte have continental options (pasta, grilled chicken, pizza, fries, desserts). Easiest to simply eat in; the kids'/Western choices are reliable.</p>
+    </div>
+
+    <div class="fstop">
+      <h4>🛕 Polonnaruwa <span class="fd">Dec 27</span></h4>
+      <p>Smallest town for Western food. <span class="pick">Agbo Hotel's</span> restaurant does fried rice, noodles, grilled chicken and chips — order the Western/Chinese side of the menu, mild. Good idea to carry snacks for the day's cycling/ruins.</p>
+    </div>
+
+    <div class="fstop">
+      <h4>🚂 Ella <span class="fd">Dec 28–29</span></h4>
+      <p>Very Western-friendly tourist town. <span class="pick">One Love</span> (wood-fired pizza &amp; garlic bread), <span class="pick">Fish &amp; Chips / Rotti Hut</span> (fish &amp; chips, kebabs), <span class="pick">360 Ella</span> (burgers with a view), <span class="pick">AK Ristoro</span> (Italian), and <span class="pick">The Barn</span> (big cookies &amp; coffee). Zoey &amp; Alma will eat well here.</p>
+    </div>
+
+    <div class="note blue">Tip: Sri Lankan "devilled" dishes and kottu are usually spicy — skip those for Zoey &amp; Alma. "Western", "continental", "fried rice (no chilli)", pizza, pasta, grilled chicken, and anything on a kids' menu are the safe words.</div>
+  </section>
+
+  <!-- DAYS -->
   <section class="panel">
     <div class="rowflex">
       <h2 style="margin:0">Day-by-day</h2>
@@ -253,6 +420,8 @@
 
 <script>
 "use strict";
+
+/* ---------- Categories ---------- */
 const CATS = [
   {k:"Lodging",     c:"#0d5c63", e:"🏨"},
   {k:"Food",        c:"#1a8f99", e:"🍛"},
@@ -263,8 +432,13 @@ const CATS = [
   {k:"Other",       c:"#6d7d7c", e:"•"}
 ];
 const catColor = k => (CATS.find(c=>c.k===k)||CATS[6]).c;
+
+/* ---------- Default rates (mid-market, ~Dec 2026) ---------- */
 const DEFAULT_RATES = { LKR:0.00331, CAD:0.715, USD:1 };
 const RATE_DATE = "Dec 15, 2026";
+
+/* ---------- See, eat & stay by stop (tap name for Google Maps) ---------- */
+// stay item {n, q, booked?:true}
 const SEEEAT = {
   colombo:{ label:"Colombo (arrival & New Year)",
     stay:[
@@ -372,6 +546,9 @@ const SEEEAT = {
       {n:"Ravana Falls & waterfalls",q:"Ravana Falls Ella"},
       {n:"Tea-country walking trails",q:"Ella walking trails"}]}
 };
+
+/* ---------- Seed itinerary (FINAL) ---------- */
+// c: leg (col / tour / tr) ; z = see&eat zone key or null ; hotel = booked hotel name
 const SEED_DAYS = [
   {c:"col", z:"colombo", city:"Colombo", cur:"LKR", title:"Arrive Colombo (after midnight)", hotel:"ICT Rathnadeepa", acts:[
     "Land Colombo (CMB) ~01:55 — QR658 via Doha","Transfer to ICT Rathnadeepa & sleep in","No travel — recover from the flight","Family time"], notes:"Don & family land after midnight. Easy first day."},
@@ -379,11 +556,11 @@ const SEED_DAYS = [
     "No travel","Relax / settle into the time zone","🎉 50th birthday party with your brother"]},
   {c:"tour", z:"kandy", city:"Colombo → Kandy", cur:"LKR", title:"Drive to Kandy · Dalada Maligawa", hotel:"Queens Mount Hotel", acts:[
     "Depart ICT Rathnadeepa after breakfast","Drive Colombo → Kandy (~3–4 hr)","Visit Dalada Maligawa (Temple of the Sacred Tooth)","Check in Queens Mount Hotel"], exps:[
-    {cat:"Activities",desc:"(est.) Temple of the Tooth entry ×4",cur:"USD",amt:40}]},
+    {cat:"Activities",desc:"(est.) Temple of the Tooth entry ×3",cur:"USD",amt:30}]},
   {c:"tour", z:"sigiriya", city:"Kandy → Sigiriya", cur:"LKR", title:"Dambulla + climb Sigiriya Rock", hotel:"Cassendra Resort", acts:[
     "Leave after breakfast, Kandy → Sigiriya (~2.5–3 hr)","Dambulla Cave Temple en route","Climb Sigiriya Rock — go ~4 PM for cooler air & sunset","Check in Cassendra Resort"], notes:"Big day. If the full Sigiriya climb is too much in the heat, Pidurangala Rock is shorter with an even better view of Sigiriya.", exps:[
-    {cat:"Activities",desc:"(est.) Dambulla caves entry ×4",cur:"USD",amt:40},
-    {cat:"Activities",desc:"(est.) Sigiriya Rock entry ×4 (foreigner)",cur:"USD",amt:120}]},
+    {cat:"Activities",desc:"(est.) Dambulla caves entry ×3",cur:"USD",amt:30},
+    {cat:"Activities",desc:"(est.) Sigiriya Rock entry ×3 (foreigner)",cur:"USD",amt:90}]},
   {c:"tour", z:"trinco", city:"Sigiriya → Trincomalee", cur:"LKR", title:"To Trinco · grandparents · Christmas Eve", hotel:"Uppuveli Beach Resort", acts:[
     "Drive Sigiriya → Trincomalee (~2.5 hr)","Visit grandparents' house","Kanniya hot springs","Check in Uppuveli Beach Resort (2 nights)"]},
   {c:"tour", z:"trinco", city:"Trincomalee", cur:"LKR", title:"🎄 Christmas in Trinco", hotel:"Uppuveli Beach Resort", acts:[
@@ -392,7 +569,7 @@ const SEED_DAYS = [
     "Drive Trinco → Pasikudah (~2 hr)","Beach day out at the calm, shallow bay","Town walk","Check in Amaya Beach Resort (Passikudah)"]},
   {c:"tour", z:"polonnaruwa", city:"Pasikudah → Polonnaruwa", cur:"LKR", title:"Ancient city of Polonnaruwa", hotel:"Agbo Resort", acts:[
     "Drive Pasikudah → Polonnaruwa (~1.5 hr)","Visit the ancient city — Gal Vihara, Vatadage (bicycles are ideal)","Check in Agbo Resort"], exps:[
-    {cat:"Activities",desc:"(est.) Polonnaruwa ancient city ×4",cur:"USD",amt:100}]},
+    {cat:"Activities",desc:"(est.) Polonnaruwa ancient city ×3",cur:"USD",amt:75}]},
   {c:"tour", z:"ella", city:"Polonnaruwa → Ella", cur:"LKR", title:"Drive to Ella · Little Adam's & Nine Arches", hotel:"Misty Hills Hotel", acts:[
     "Leave after breakfast, Polonnaruwa → Ella (~5–6 hr up into the hills)","Little Adam's Peak climb","Nine Arch Bridge","Waterfalls & walking trails","Check in Misty Hills Hotel (2 nights)"], notes:"Leave early — long hill drive."},
   {c:"tour", z:"ella", city:"Ella", cur:"LKR", title:"Enjoy Ella", hotel:"Misty Hills Hotel", acts:[
@@ -406,18 +583,23 @@ const SEED_DAYS = [
   {c:"tr", z:null, city:"Colombo → Toronto", cur:"LKR", title:"✈️ Fly home", hotel:"", acts:[
     "Depart Colombo 03:25 — QR659 → Doha","Doha connection 2h 35m","Doha → Toronto 08:30, arrive 14:40 (Jan 2)","Nale & Thara family fly out of Colombo"]}
 ];
+
 const PREPAID = [
-  {date:"Dec 18 → Jan 2", flight:"Toronto ⇄ Colombo · Qatar Airways (QR768/658 · QR659/767)", who:"All 4", cad:10505.68}
+  {date:"Dec 18 → Jan 2", flight:"Toronto ⇄ Colombo · Qatar Airways (QR768/658 · QR659/767)", who:"All 3", cad:7879.26}
 ];
-const START = new Date(2026,11,20);
+
+const START = new Date(2026,11,20); // Dec 20 2026
 const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const COUNTRY_NAME={col:"Colombo",tour:"The tour",tr:"Transit"};
 const FLAG={col:"🏙 Colombo",tour:"🛕 Tour",tr:"✈️ Transit"};
 const CUR_SYMBOL={LKR:"Rs ",CAD:"C$",USD:"$"};
+
+/* ---------- State ---------- */
 let state = null;
 const LS_KEY = "rup_srilanka_tracker_final";
 const SEED_VERSION = 6;
+
 function freshState(){
   const days = SEED_DAYS.map((d,i)=>{
     const dt=new Date(START); dt.setDate(START.getDate()+i);
@@ -433,6 +615,7 @@ function freshState(){
   });
   return { baseCur:"USD", budget:"", rates:{...DEFAULT_RATES}, prepaid:PREPAID.map(p=>({...p})), tried:{}, seedVer:SEED_VERSION, days };
 }
+
 function load(){
   try{
     const raw=localStorage.getItem(LS_KEY);
@@ -450,6 +633,8 @@ function mergeMissing(){
 function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
 }
+
+/* ---------- Currency ---------- */
 function toUSD(amt,cur){ const r=state.rates[cur]; return (parseFloat(amt)||0)*(r||0); }
 function toBase(usd){ const b=state.baseCur; return usd/(state.rates[b]||1); }
 function fmtBase(usd){
@@ -460,6 +645,8 @@ function fmtBase2(usd){
   const b=state.baseCur, v=toBase(usd);
   return CUR_SYMBOL[b]+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 }
+
+/* ---------- Totals ---------- */
 function dayTotalUSD(day){ return day.exps.reduce((s,e)=>s+toUSD(e.amt,e.cur),0); }
 function prepaidUSD(){ return state.prepaid.reduce((s,p)=>s+toUSD(p.cad,"CAD"),0); }
 function groundUSD(){ return state.days.reduce((s,d)=>s+dayTotalUSD(d),0); }
@@ -475,6 +662,8 @@ function legTotals(){
   m.Transit+=prepaidUSD();
   return m;
 }
+
+/* ---------- Render ---------- */
 function renderCountdown(){
   const el=document.getElementById("countdown"); if(!el) return;
   const target=new Date("2026-12-20T01:55:00+05:30");
@@ -484,6 +673,7 @@ function renderCountdown(){
   const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000);
   el.textContent=`✈️ Landing in Colombo in ${d} days, ${h} hours`;
 }
+
 function renderHotels(){
   const seen=new Set(), rows=[];
   state.days.forEach(d=>{
@@ -497,6 +687,7 @@ function renderHotels(){
   });
   const tb=document.getElementById("hotelBody"); if(tb) tb.innerHTML=rows.join("");
 }
+
 function renderSummary(){
   const ground=groundUSD(), pre=prepaidUSD(), total=ground+pre;
   const budgetBaseNum=parseFloat(state.budget)||0;
@@ -506,7 +697,7 @@ function renderSummary(){
   const cards=[
     {lab:"Total spend",val:fmtBase(total),sub:state.baseCur},
     {lab:"On the ground",val:fmtBase(ground),sub:"food, stays, activities…"},
-    {lab:"Prepaid flights",val:fmtBase(pre),sub:"Qatar Airways ×4"},
+    {lab:"Prepaid flights",val:fmtBase(pre),sub:"Qatar Airways ×3"},
     {lab:"Avg / day",val:fmtBase(ground/(nDays||1)),sub:"ground only"},
   ];
   if(budgetBaseNum>0){
@@ -515,11 +706,13 @@ function renderSummary(){
   document.getElementById("statCards").innerHTML=cards.map(c=>
     `<div class="stat"><div class="lab">${c.lab}</div><div class="val" style="${c.neg?'color:var(--bad)':''}">${c.val}</div><div class="lab" style="text-transform:none;letter-spacing:0">${c.sub}</div></div>`
   ).join("");
+
   const cm=catTotals(); const cmax=Math.max(1,...Object.values(cm));
   document.getElementById("catBars").innerHTML=CATS.map(c=>{
     const v=cm[c.k]||0; const w=(v/cmax*100).toFixed(1);
     return `<div class="bar"><div class="nm">${c.e} ${c.k}</div><div class="track"><div class="fill" style="width:${w}%;background:${c.c}"></div></div><div class="amt">${fmtBase(v)}</div></div>`;
   }).join("");
+
   const lm=legTotals(); const lmax=Math.max(1,...Object.values(lm));
   const legColor={Colombo:"var(--col)","The tour":"var(--tour)",Transit:"var(--transit)"};
   document.getElementById("legBars").innerHTML=Object.keys(lm).map(k=>{
@@ -527,6 +720,7 @@ function renderSummary(){
     return `<div class="bar"><div class="nm">${k}</div><div class="track"><div class="fill" style="width:${w}%;background:${legColor[k]}"></div></div><div class="amt">${fmtBase(v)}</div></div>`;
   }).join("");
 }
+
 function renderPrepaid(){
   const tb=document.getElementById("prepaidBody");
   tb.innerHTML=state.prepaid.map((p,i)=>
@@ -541,6 +735,7 @@ function renderPrepaid(){
   document.getElementById("prepaidCAD").textContent="C$"+totCad.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
   document.getElementById("prepaidBase").textContent=fmtBase(prepaidUSD());
 }
+
 function curOptions(sel){
   return ["LKR","CAD","USD"].map(c=>`<option value="${c}" ${c===sel?"selected":""}>${CUR_SYMBOL[c].trim()} ${c}</option>`).join("");
 }
@@ -548,6 +743,7 @@ function catOptions(sel){
   return CATS.map(c=>`<option value="${c.k}" ${c.k===sel?"selected":""}>${c.e} ${c.k}</option>`).join("");
 }
 function gmapQ(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
+
 function seItemLi(zoneKey,type,ii,it){
   const key = zoneKey+"|"+type+"|"+ii;
   const on = !!state.tried[key];
@@ -588,6 +784,7 @@ function renderSeeGuide(){
     </details>`;
   }).join("");
 }
+
 function renderDays(){
   const box=document.getElementById("days");
   box.innerHTML=state.days.map((d,di)=>{
@@ -640,6 +837,7 @@ function renderDays(){
     </div>`;
   }).join("");
 }
+
 function renderRatesUI(){
   document.getElementById("baseCur").value=state.baseCur;
   document.getElementById("budget").value=state.budget;
@@ -649,7 +847,10 @@ function renderRatesUI(){
   document.getElementById("rateNote").innerHTML=
     `Defaults as of ${RATE_DATE} (mid-market): 1 USD ≈ Rs ${(1/usdPerLKR).toFixed(1)} · C$${(1/usdPerCAD).toFixed(4)}. Edit anytime — all conversions update instantly.`;
 }
+
 function renderAll(){ renderCountdown(); renderRatesUI(); renderSummary(); renderHotels(); renderPrepaid(); renderSeeGuide(); renderDays(); }
+
+/* ---------- Events ---------- */
 function toggleDay(el){ el.parentElement.classList.toggle("open"); }
 function expandAll(open){ document.querySelectorAll(".day").forEach(d=>d.classList.toggle("open",open)); }
 function filterDays(f){
@@ -677,6 +878,7 @@ function addExp(di){
 function editExp(di,ei,k,v){ state.days[di].exps[ei][k]=v; commit(false); }
 function delExp(di,ei){ state.days[di].exps.splice(ei,1); commit(); }
 function editPrepaid(i,v){ state.prepaid[i].cad=parseFloat(v)||0; commit(false); }
+
 function commit(rerenderDays=true){
   save();
   renderSummary(); renderPrepaid();
@@ -693,6 +895,8 @@ function commit(rerenderDays=true){
     });
   }
 }
+
+/* settings inputs */
 document.getElementById("baseCur").addEventListener("change",e=>{state.baseCur=e.target.value;commit();});
 document.getElementById("budget").addEventListener("input",e=>{state.budget=e.target.value;save();renderSummary();});
 ["rateLKR","rateCAD"].forEach(id=>{
@@ -700,6 +904,8 @@ document.getElementById("budget").addEventListener("input",e=>{state.budget=e.ta
     const cur=id.replace("rate",""); state.rates[cur]=parseFloat(e.target.value)||0; commit();
   });
 });
+
+/* ---------- Backup ---------- */
 function exportJSON(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const a=document.createElement("a");
@@ -719,8 +925,12 @@ function resetAll(){
     state=freshState(); save(); renderAll();
   }
 }
+
+/* ---------- utils ---------- */
 function escapeHtml(s){return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 function escapeAttr(s){return (s||"").replace(/"/g,"&quot;").replace(/[<>]/g,c=>({"<":"&lt;",">":"&gt;"}[c]));}
+
+/* ---------- boot ---------- */
 load(); renderAll();
 setInterval(renderCountdown,60000);
 </script>
