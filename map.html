@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Lanka — See, Eat &amp; Stay (Final)</title>
+<style>
+  :root{
+    --ocean:#0d5c63; --ocean-d:#083f45; --teal:#1a8f99;
+    --gold:#e0912f; --gold-l:#f4b860; --sunset:#d9534f;
+    --sand:#f7f2e8; --card:#ffffff; --ink:#20302f; --muted:#6d7d7c;
+    --line:#e5ddcd; --green:#2f8f5b; --plum:#7a3e6d;
+    --shadow:0 4px 18px rgba(8,63,69,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(150deg,var(--ocean) 0%,var(--ocean-d) 60%,#062e33 100%);
+    color:#fff;padding:46px 0 40px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;
+    background:radial-gradient(circle,rgba(244,184,96,.28),transparent 70%);border-radius:50%}
+  .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--gold-l);font-weight:600}
+  header h1{font-size:42px;margin:8px 0 6px;line-height:1.05}
+  .subtitle{font-size:17px;color:#cfe3e2;max-width:680px}
+  .navchips{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .navchips a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    padding:6px 14px;border-radius:20px;font-size:13.5px;color:#eafaf9;text-decoration:none;transition:.15s}
+  .navchips a:hover{background:var(--gold);color:#3a2600;border-color:var(--gold)}
+  section{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-head .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
+  .sec-head h2{font-size:26px;color:var(--ocean-d)}
+  .sec-head .hint{color:var(--muted);font-size:14px;margin-left:auto}
+  .dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .dish{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow);
+    border-top:3px solid var(--gold)}
+  .dish h3{font-size:16px;color:var(--ocean-d);margin-bottom:4px}
+  .dish p{font-size:13px;color:var(--muted)}
+  .dest{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);margin-bottom:24px}
+  .dest .banner{padding:16px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .dest .banner h2{font-size:23px;color:#fff}
+  .dest .banner .when{font-size:12.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+    padding:4px 12px;border-radius:14px;font-weight:600}
+  .staystrip{background:#f3efe6;border-bottom:1px solid var(--line);padding:9px 20px;font-size:13.5px}
+  .staystrip b{color:var(--ocean-d)}
+  .staystrip .bk{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--green);padding:1px 7px;border-radius:6px;margin-left:6px;letter-spacing:.3px}
+  .staystrip a{color:var(--teal);text-decoration:none;font-weight:600}
+  .dest .grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .dest .content{padding:18px 20px}
+  .dest .mapwrap{min-height:280px;border-left:1px solid var(--line);position:relative;background:#eef2f0}
+  .dest .mapwrap iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
+  .block h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px;font-family:-apple-system,sans-serif;
+    display:flex;align-items:center;gap:7px}
+  .block h4 .pill{width:8px;height:8px;border-radius:50%}
+  .see h4 .pill{background:var(--teal)} .eat h4 .pill{background:var(--gold)}
+  .block ul{list-style:none;margin:0 0 16px;font-size:14px}
+  .block li{padding:5px 0 5px 18px;position:relative}
+  .block li::before{content:"›";position:absolute;left:2px;color:var(--gold);font-weight:700}
+  .block li b{color:var(--ocean-d)}
+  .block li span{color:var(--muted);font-size:13px}
+  .tipbar{font-size:13px;color:var(--muted);padding:10px 20px;background:#faf7f0;border-top:1px solid var(--line)}
+  .tipbar b{color:var(--sunset)}
+  footer{padding:26px 0 50px;color:var(--muted);font-size:12.5px}
+  footer .note{max-width:720px}
+  @media(max-width:760px){
+    header h1{font-size:31px}
+    .dishes{grid-template-columns:1fr 1fr}
+    .dest .grid{grid-template-columns:1fr}
+    .dest .mapwrap{border-left:none;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Final Itinerary · See, Eat &amp; Stay</div>
+    <h1>Sri Lanka — What to See &amp; Eat</h1>
+    <p class="subtitle">Your finalized route, stop by stop, with your booked hotel, the best sights and where to eat, and a live map for each place. Dec 20, 2026 – Jan 2, 2027.</p>
+    <div class="navchips" id="nav"></div>
+  </div>
+</header>
+<div class="wrap">
+  <section id="dishes">
+    <div class="sec-head"><span class="dot"></span><h2>The Sri Lankan food bucket list</h2><span class="hint">Try these anywhere</span></div>
+    <div class="dishes" id="dishgrid"></div>
+  </section>
+  <section id="stops">
+    <div class="sec-head"><span class="dot"></span><h2>Stop by stop</h2><span class="hint">In travel order</span></div>
+    <div id="dests"></div>
+  </section>
+</div>
+<footer>
+  <div class="wrap"><p class="note">Sri Lanka See, Eat &amp; Stay (Final) · Hotels are your bookings; sights &amp; restaurants compiled from current travel guides. Maps are live Google Maps embeds — tap through for directions. Late-December note: the east coast (Trincomalee, Pasikudah) is in the NE-monsoon season, so sea conditions can be rough; the sheltered Pasikudah bay usually stays swimmable.</p></div>
+</footer>
+<script>
+  const dishes = [
+    ["Rice &amp; curry","Rice with 5–8 small curries, pol sambol &amp; papadam."],
+    ["Hoppers (appa)","Bowl-shaped fermented pancakes; try an egg hopper."],
+    ["Kottu roti","Chopped roti stir-fried with veg, egg &amp; meat."],
+    ["String hoppers","Steamed rice-noodle nests with dhal &amp; sambol."],
+    ["Lamprais","Banana-leaf baked rice with curries &amp; frikkadels."],
+    ["Fresh seafood","Crab &amp; prawns — best on the coast (Trinco, Pasikudah)."],
+    ["Watalappan","Spiced coconut-jaggery custard — the classic dessert."],
+    ["King coconut &amp; tea","Thambili to cool down; Ceylon tea in Ella."]
+  ];
+  document.getElementById("dishgrid").innerHTML = dishes.map(d=>
+    `<div class="dish"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join("");
+  function gmaps(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
+  const dests = [
+    {
+      id:"colombo", color:"#0d5c63", when:"20–21 Dec &amp; 30 Dec–1 Jan",
+      name:"Colombo",
+      stay:"ICT Rathnadeepa (arrival)", stayq:"Rathnadeepa Road Colombo",
+      stay2:"Pegasus Reef Hotel, Wattala (New Year)", stay2q:"Pegasus Reef Hotel Wattala",
+      map:"Gangaramaya Temple, Colombo, Sri Lanka",
+      see:[
+        ["Gangaramaya Temple &amp; Seema Malaka","lake shrine, eclectic treasures"],
+        ["Galle Face Green","seaside promenade — sunset &amp; street food"],
+        ["Pettah Market &amp; Red Mosque","the buzzing bazaar"],
+        ["Lotus Tower &amp; Port City","skyline views &amp; the new waterfront"],
+        ["Negombo beach &amp; fish market","near Pegasus Reef, airport side"]
+      ],
+      eat:[
+        ["Ministry of Crab","world-famous Sri Lankan crab — book ahead"],
+        ["Upali's by Nawaloka","polished, authentic Sri Lankan"],
+        ["Raja Bojun","grand buffet of local dishes"],
+        ["The Gallery Café","Geoffrey Bawa setting, chic dining"]
+      ],
+      tip:"Dec 20–21 is your arrival &amp; the 50th birthday party. You come back Dec 30 to Pegasus Reef (Wattala) — airport-side for the 3:25 AM flight out."
+    },
+    {
+      id:"kandy", color:"#1a8f99", when:"22 Dec",
+      name:"Kandy",
+      stay:"Queens Mount Hotel", stayq:"Queens Mount Hotel Kandy",
+      map:"Temple of the Sacred Tooth Relic, Kandy, Sri Lanka",
+      see:[
+        ["Dalada Maligawa","Temple of the Sacred Tooth — dress modestly"],
+        ["Kandy Lake &amp; old town","gentle stroll in the hill capital"],
+        ["Kandy cultural dance show","drummers &amp; fire-walkers, early evening"],
+        ["Bahirawakanda Buddha","panorama over the city"]
+      ],
+      eat:[
+        ["Mandiya","sought-after home-style rice &amp; curry — go early"],
+        ["Hela Bojun Hala","local-women food court: hoppers, polos (cheap)"],
+        ["Balaji Dosai","crispy South-Indian dosai &amp; vegetarian"],
+        ["Devon Restaurant &amp; Bakery","since 1960 — curries &amp; butter cake"]
+      ],
+      tip:"You arrive after lunch — the Temple of the Tooth fits nicely before the evening puja."
+    },
+    {
+      id:"sigiriya", color:"#e0912f", when:"23 Dec",
+      name:"Sigiriya &amp; Dambulla",
+      stay:"Cassendra Resort", stayq:"Cassendra Resort Sigiriya",
+      map:"Sigiriya Rock Fortress, Sri Lanka",
+      see:[
+        ["Sigiriya Rock Fortress","~1,200 steps — climb ~4 PM for cool air &amp; sunset"],
+        ["Pidurangala Rock","easier climb, best view of Sigiriya itself"],
+        ["Dambulla Cave Temple","five gilded cave shrines, en route from Kandy"]
+      ],
+      eat:[
+        ["Cassendra Resort","your hotel — dinner in after the climb"],
+        ["Dambulla town rice &amp; curry","simple local spots"],
+        ["Water Garden / Vil Uyana","refined modern Sri Lankan (alt)"]
+      ],
+      tip:"Big day: Kandy drive + Dambulla + the climb. For grandparents &amp; the kids, <b>Pidurangala</b> is the easier rock and the better photo of Sigiriya."
+    },
+    {
+      id:"trinco", color:"#2f7fbf", when:"24–25 Dec",
+      name:"Trincomalee (Uppuveli)",
+      stay:"Uppuveli Beach Resort", stayq:"Uppuveli Beach Resort Trincomalee",
+      map:"Uppuveli Beach, Trincomalee, Sri Lanka",
+      see:[
+        ["Koneswaram Temple &amp; Fort Frederick","clifftop temple, Swami Rock"],
+        ["Kanniya Hot Springs","seven warm wells"],
+        ["Uppuveli &amp; Nilaveli beaches","long sands north of town"],
+        ["Snorkelling","sea conditions permitting (east coast off-season)"]
+      ],
+      eat:[
+        ["Rice 'n' Curry","local favourite — kottu &amp; devilled chicken"],
+        ["Fernando's Beach Bar","Uppuveli beachfront: seafood &amp; campfires"],
+        ["NINA Restaurant","relaxed Western &amp; Sri Lankan breakfasts"],
+        ["Eastern seafood &amp; kool","spicy seafood broth if offered"]
+      ],
+      tip:"Christmas here with grandparents &amp; relatives. <b>Late-Dec seas can be rough</b> — keep the Dec-25 snorkelling flexible and have a relatives/indoor backup."
+    },
+    {
+      id:"pasikudah", color:"#17a2a2", when:"26 Dec",
+      name:"Pasikudah",
+      stay:"Amaya Beach Passikudah", stayq:"Amaya Beach Passikudah",
+      map:"Pasikudah Beach, Sri Lanka",
+      see:[
+        ["Pasikudah Bay","one of the shallowest, calmest swim bays in the country"],
+        ["Kalkudah Beach","the quieter bay next door"],
+        ["Reef snorkelling / water sports","sheltered bay — good even in off-season"],
+        ["Batticaloa day trip","lagoon, lighthouse &amp; Kallady bridge (~35 min)"]
+      ],
+      eat:[
+        ["Amaya Beach","your resort — beachfront dining"],
+        ["Maalu Maalu","beachfront seafood (alt resort)"],
+        ["Kalkudah / Valaichchenai","local seafood shacks"]
+      ],
+      tip:"A proper beach day to break up the drive. Pasikudah's shallow bay is the family-friendliest swim on the east coast — the pick of the trip for the kids."
+    },
+    {
+      id:"polonnaruwa", color:"#7a3e6d", when:"27 Dec",
+      name:"Polonnaruwa",
+      stay:"Agbo Resort", stayq:"Agbo Resort Polonnaruwa",
+      map:"Gal Vihara, Polonnaruwa, Sri Lanka",
+      see:[
+        ["Gal Vihara","four serene Buddhas carved from one granite wall"],
+        ["The Quadrangle &amp; Vatadage","the sacred core of the ancient city"],
+        ["Rankoth Vehera &amp; Lankatilaka","giant stupa &amp; towering shrine"],
+        ["Parakrama Samudra","huge reservoir — cycle the ruins at golden hour"]
+      ],
+      eat:[
+        ["Priyamali Gedara","famous home-style rice &amp; curry buffet"],
+        ["Agbo Resort","your hotel dinner"],
+        ["Roadside rice &amp; curry","fresh 'lunch packet' stops"]
+      ],
+      tip:"Half-day of ruins — hiring bicycles is the classic, shady way to see the site with kids."
+    },
+    {
+      id:"ella", color:"#2f8f5b", when:"28–29 Dec",
+      name:"Ella",
+      stay:"Misty Hills Hotel", stayq:"Misty Hills Hotel Ella",
+      map:"Nine Arch Bridge, Ella, Sri Lanka",
+      see:[
+        ["Little Adam's Peak","easy 45-min hike to a huge tea-country view"],
+        ["Nine Arch Bridge","the iconic viaduct — time it for a passing train"],
+        ["Ravana Falls &amp; waterfalls","roadside falls &amp; legend cave"],
+        ["Walking trails &amp; tea estates","Ella Rock for the keen walkers"]
+      ],
+      eat:[
+        ["Matey Hut","cosy spot famous for rice &amp; curry"],
+        ["Cafe Chill","lively rooftop — burgers, seafood &amp; local"],
+        ["AK Ristoro / The Barn","garden Italian &amp; wood-fired pizza"],
+        ["Café C Ella &amp; curd stalls","smoothie bowls, fresh curd &amp; treacle"]
+      ],
+      tip:"Cool evenings — bring a light jacket. You arrive after a long hill drive on the 28th, so save the big hikes for a fresh morning."
+    }
+  ];
+  document.getElementById("nav").innerHTML = dests.map(d=>`<a href="#${d.id}">${d.name}</a>`).join("");
+  document.getElementById("dests").innerHTML = dests.map(d=>{
+    const seeLis = d.see.map(s=>`<li><b>${s[0]}</b> — <span>${s[1]}</span></li>`).join("");
+    const eatLis = d.eat.map(s=>`<li><b>${s[0]}</b> — <span>${s[1]}</span></li>`).join("");
+    const mapSrc = "https://www.google.com/maps?q="+encodeURIComponent(d.map)+"&z=12&output=embed";
+    let stayHtml = `🏨 Staying at <a href="${gmaps(d.stayq)}" target="_blank" rel="noopener"><b>${d.stay}</b></a><span class="bk">BOOKED</span>`;
+    if(d.stay2){ stayHtml += ` &nbsp;·&nbsp; then <a href="${gmaps(d.stay2q)}" target="_blank" rel="noopener"><b>${d.stay2}</b></a><span class="bk">BOOKED</span>`; }
+    return `<div class="dest" id="${d.id}">
+      <div class="banner" style="background:${d.color}">
+        <h2>${d.name}</h2><span class="when">${d.when}</span>
+      </div>
+      <div class="staystrip">${stayHtml}</div>
+      <div class="grid">
+        <div class="content">
+          <div class="block see"><h4><span class="pill"></span>What to see</h4><ul>${seeLis}</ul></div>
+          <div class="block eat"><h4><span class="pill"></span>What to eat</h4><ul>${eatLis}</ul></div>
+        </div>
+        <div class="mapwrap">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapSrc}" title="Map of ${d.name}"></iframe>
+        </div>
+      </div>
+      <div class="tipbar">${d.tip}</div>
+    </div>`;
+  }).join("");
+</script>
+</body>
+</html>

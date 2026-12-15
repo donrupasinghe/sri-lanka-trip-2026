@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupasinghe Family — Sri Lanka Trip Tracker (FINAL)</title>
+<style>
+  :root{
+    --bg:#f5f7f4; --card:#ffffff; --ink:#20302f; --muted:#6d7d7c; --line:#e6e3d8;
+    --accent:#0d5c63; --accent2:#e0912f;
+    --col:#0d5c63; --tour:#e0912f; --transit:#7a3e6d;
+    --good:#2f8f5b; --warn:#e8a13a; --bad:#d64545;
+    --shadow:0 1px 3px rgba(8,63,69,.06),0 8px 24px rgba(8,63,69,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px}
+  header.hero{background:linear-gradient(135deg,#0d5c63 0%,#1a8f99 55%,#e0912f 130%);color:#fff;border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+  header.hero h1{margin:0 0 4px;font-size:24px;letter-spacing:.2px}
+  header.hero .sub{opacity:.94;font-size:14px}
+  .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font-size:12.5px}
+  .countdown{margin-top:14px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(224,145,47,.3);border:1px solid rgba(244,184,96,.5);display:inline-block;padding:6px 14px;border-radius:999px}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-top:16px}
+  .panel h2{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:linear-gradient(180deg,#fbfcfb,#f4f8f6);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .stat .val{font-size:22px;font-weight:700;margin-top:2px}
+
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .fld input,.fld select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink);width:100%}
+  .rateline{font-size:12px;color:var(--muted);margin-top:6px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:10px;transition:.15s}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.primary:hover{background:#0a474d;color:#fff}
+  button.ghost{background:transparent}
+  button.mini{padding:3px 8px;font-size:12px;border-radius:8px}
+
+  .bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+  .bar .nm{width:130px;flex:none;color:var(--muted)}
+  .bar .track{flex:1;height:12px;background:#eef1ee;border-radius:8px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:8px}
+  .bar .amt{width:96px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+
+  .dayfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  .day{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+  .day .head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+  .day .head:hover{background:#fafbfa}
+  .daynum{width:46px;height:46px;flex:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;line-height:1}
+  .daynum small{font-size:9px;font-weight:600;opacity:.9}
+  .country-col .daynum{background:var(--col)} .country-tour .daynum{background:var(--tour)} .country-tr .daynum{background:var(--transit)}
+  .day .head .meta{flex:1;min-width:0}
+  .day .head .meta .t{font-weight:650;font-size:15px}
+  .day .head .meta .s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .day .head .hotel{text-align:right;font-size:12px;color:var(--accent);font-weight:650;max-width:150px}
+  .day .head .hotel small{display:block;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .flagtag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+  .day.open .body{display:block}
+  .caret{transition:.2s;color:var(--muted)}
+  .day.open .caret{transform:rotate(90deg)}
+
+  .subh{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:14px 0 6px}
+  ul.acts{list-style:none;margin:0;padding:0}
+  ul.acts li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  ul.acts li input[type=checkbox]{margin-top:4px}
+  ul.acts li .txt{flex:1}
+  ul.acts li .txt[contenteditable]{outline:none}
+  ul.acts li.done .txt{text-decoration:line-through;color:var(--muted)}
+
+  .seeeat{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .seeeat>summary{cursor:pointer;padding:9px 12px;font-size:11.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;list-style:none;background:#fbfcfb;user-select:none}
+  .seeeat>summary::-webkit-details-marker{display:none}
+  .seeeat>summary::before{content:"▶";font-size:9px;margin-right:7px;color:var(--muted)}
+  .seeeat[open]>summary::before{content:"▼"}
+  .seeeat .se-body{padding:6px 12px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0 22px}
+  @media(max-width:640px){.seeeat .se-body{grid-template-columns:1fr}}
+  .se-col h4{margin:8px 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .se-col ul{list-style:none;margin:0;padding:0}
+  .se-col li{display:flex;align-items:flex-start;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .se-col li:last-child{border-bottom:none}
+  .se-col li input[type=checkbox]{margin-top:4px;flex:none}
+  .se-col li .se-txt{flex:1}
+  .se-col li.tried .se-nm a{text-decoration:line-through;color:var(--muted)}
+  .se-nm a{color:var(--accent);text-decoration:none;font-weight:600}
+  .se-nm a:hover{text-decoration:underline}
+  .booked{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--good);padding:1px 6px;border-radius:6px;margin-left:4px;letter-spacing:.3px}
+
+  table.exp{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+  table.exp th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line)}
+  table.exp td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.exp input,table.exp select{width:100%;border:1px solid transparent;background:transparent;padding:5px 6px;border-radius:8px;font:inherit;color:var(--ink)}
+  table.exp input:focus,table.exp select:focus{border-color:var(--line);background:#fff;outline:none}
+  table.exp td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  table.exp .amt-in{text-align:right}
+  .cat-pill{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:2px;vertical-align:middle}
+  .notes{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical;min-height:44px;color:var(--ink)}
+
+  .prepaid td{font-size:13px}
+  .tag-who{font-size:11px;color:var(--muted)}
+  .footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 8px 40px}
+  .note{background:#fff8e9;border:1px solid #f2e2b8;color:#8a6d1f;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+  .note.blue{background:#eef5f6;border-color:#cfe3e6;color:#0a474d}
+  ul.flags{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+  ul.flags li{margin:5px 0}
+  .rowflex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .savepill{font-size:11.5px;color:var(--muted)}
+  @media (max-width:640px){
+    header.hero h1{font-size:20px}
+    .bar .nm{width:100px}
+    .day .head .meta .s{white-space:normal}
+    .day .head .hotel{display:none}
+  }
+  @media print{
+    body{background:#fff}
+    .controls,.btns,.dayfilter,button,.no-print{display:none!important}
+    .day .body{display:block!important}
+    .seeeat .se-body{display:grid!important}
+    .panel,.day{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🇱🇰 Sri Lanka — Family Trip Tracker <span style="opacity:.8;font-size:15px">· FINAL</span></h1>
+    <div class="sub">Dec 20, 2026 – Jan 2, 2027 · 14 days · Colombo → Kandy → Sigiriya → Trincomalee → Pasikudah → Polonnaruwa → Ella → Colombo · hotels booked · open any day for the plan, see &amp; eat, and expenses</div>
+    <div class="who">
+      <span class="chip">👨 Don</span>
+      <span class="chip">🧑 Adrian</span>
+      <span class="chip">🧑 Alma</span>
+      <span class="chip">🧒 Zoey</span>
+      <span class="chip">Qatar Airways · PNR 7UNQ4X</span>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <section class="panel">
+    <h2>✅ Final itinerary — my notes &amp; flags</h2>
+    <ul class="flags">
+      <li><b>Pacing looks good.</b> Kandy 1 night → Sigiriya 1 → Trinco 2 → Pasikudah 1 → Polonnaruwa 1 → Ella 2 → Colombo 3. The Pasikudah beach stop nicely breaks up the old Trinco→Polonnaruwa drive.</li>
+      <li><b>Dec 23 is the heaviest day</b> — drive Kandy→Sigiriya, Dambulla caves, <i>and</i> climb Sigiriya. Do the rock <b>late afternoon (~4 PM)</b> for cooler air and sunset, or climb <b>Pidurangala</b> instead (shorter, best view of Sigiriya) — easier with the family.</li>
+      <li><b>East-coast weather is the one real risk.</b> Trinco &amp; Pasikudah (Dec 24–26) are in the tail of the NE monsoon — seas can be rough and the snorkelling on the 25th may be limited. Pasikudah's shallow bay handles it better than most; keep a relatives/indoor backup for Christmas.</li>
+      <li><b>Two long hill drives:</b> Polonnaruwa→Ella (28th, ~5–6 h) and Ella→Colombo (30th, ~5–6 h). Leave right after breakfast both days.</li>
+      <li><b>Ending at Pegasus Reef (Wattala)</b> is a smart airport-side base for the 3:25 AM departure — but confirm a <b>late checkout on Jan 1</b>, since you keep the room until ~midnight.</li>
+      <li><b>Flights match:</b> land Colombo ~01:55 on Dec 20, depart 03:25 on Jan 2.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="rowflex">
+      <h2 style="margin:0">Trip summary</h2>
+      <span class="savepill" id="savePill">Autosave on</span>
+    </div>
+    <div class="cards" id="statCards" style="margin-top:12px"></div>
+    <div style="margin-top:16px">
+      <h2>Spending by category</h2>
+      <div id="catBars"></div>
+    </div>
+    <div style="margin-top:14px">
+      <h2>Spending by leg</h2>
+      <div id="legBars"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🏨 Your booked hotels</h2>
+    <table class="exp">
+      <thead><tr><th>Dates</th><th>Stop</th><th>Hotel</th></tr></thead>
+      <tbody id="hotelBody"></tbody>
+    </table>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">Tap a hotel to open it in Google Maps.</div>
+  </section>
+
+  <section class="panel">
+    <h2>🍛 Places to see &amp; eat (per stop)</h2>
+    <div style="font-size:12.5px;color:var(--muted);margin:-4px 0 4px">Grouped by stop — tap a group to open. Your booked hotel is marked. Tap a name for Google Maps · tick a box once done.</div>
+    <div id="seGuide"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Settings &amp; exchange rates</h2>
+    <div class="controls">
+      <div class="fld">
+        <label>Display currency</label>
+        <select id="baseCur">
+          <option value="USD">USD — US Dollar</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="LKR">LKR — Sri Lankan Rupee</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Total trip budget (in display currency)</label>
+        <input id="budget" type="number" min="0" step="100" placeholder="e.g. 8000">
+      </div>
+      <div class="fld">
+        <label>1 LKR (Rs) = ? USD</label>
+        <input id="rateLKR" type="number" step="0.0000001">
+      </div>
+      <div class="fld">
+        <label>1 CAD (C$) = ? USD</label>
+        <input id="rateCAD" type="number" step="0.0001">
+      </div>
+    </div>
+    <div class="rateline" id="rateNote"></div>
+    <div class="btns">
+      <button class="primary" onclick="exportJSON()">⬇ Save backup (JSON)</button>
+      <button onclick="document.getElementById('importFile').click()">⬆ Load backup</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importJSON(this)">
+      <button onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="ghost" onclick="resetAll()">↺ Reset to defaults</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>✈️ Prepaid flights (booked)</h2>
+    <table class="exp prepaid">
+      <thead><tr><th>Date</th><th>Flight</th><th>Who</th><th style="text-align:right">Paid</th><th style="text-align:right">≈ display</th></tr></thead>
+      <tbody id="prepaidBody"></tbody>
+      <tfoot><tr><td colspan="3" style="text-align:right;font-weight:650">Prepaid flights total</td><td class="num" id="prepaidCAD" style="font-weight:650"></td><td class="num" id="prepaidBase" style="font-weight:650"></td></tr></tfoot>
+    </table>
+    <div class="note blue">Qatar Airways round trip, one booking (PNR 7UNQ4X), 4 passengers × C$2,626.42. Depart Toronto Dec 18 (QR768 20:10) → land Colombo Dec 20 01:55; return depart Colombo Jan 2 03:25 → Toronto 14:40. Baggage: 2 × 23 kg checked + 7 kg carry-on each. Outbound Doha connection is a tight <b>1h 45m</b>.</div>
+  </section>
+
+  <section class="panel">
+    <div class="rowflex">
+      <h2 style="margin:0">Day-by-day</h2>
+      <div class="dayfilter">
+        <button class="mini" onclick="filterDays('all')">All</button>
+        <button class="mini" onclick="filterDays('col')">🏙 Colombo</button>
+        <button class="mini" onclick="filterDays('tour')">🛕 Tour</button>
+        <button class="mini" onclick="filterDays('tr')">✈️ Transit</button>
+        <button class="mini" onclick="expandAll(true)">Expand all</button>
+        <button class="mini" onclick="expandAll(false)">Collapse all</button>
+      </div>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <div class="footer">
+    Built for the Rupasinghe family Sri Lanka trip (FINAL) · data is saved in this browser and to your JSON backups · see &amp; eat picks compiled from travel guides · entrance-fee amounts are estimates — edit anytime.
+  </div>
+</div>
+
+<script>
+"use strict";
+const CATS = [
+  {k:"Lodging",     c:"#0d5c63", e:"🏨"},
+  {k:"Food",        c:"#1a8f99", e:"🍛"},
+  {k:"Transport",   c:"#e8a13a", e:"🚐"},
+  {k:"Activities",  c:"#d9534f", e:"🎟️"},
+  {k:"Shopping",    c:"#c05fd6", e:"🛍️"},
+  {k:"Flights",     c:"#7a3e6d", e:"✈️"},
+  {k:"Other",       c:"#6d7d7c", e:"•"}
+];
+const catColor = k => (CATS.find(c=>c.k===k)||CATS[6]).c;
+const DEFAULT_RATES = { LKR:0.00331, CAD:0.715, USD:1 };
+const RATE_DATE = "Dec 15, 2026";
+const SEEEAT = {
+  colombo:{ label:"Colombo (arrival & New Year)",
+    stay:[
+      {n:"ICT Rathnadeepa (Colombo — arrival, Dec 20–21)",q:"Rathnadeepa Road Colombo",booked:true},
+      {n:"Pegasus Reef Hotel (Wattala — Dec 30–Jan 1)",q:"Pegasus Reef Hotel Wattala",booked:true},
+      {n:"Shangri-La Colombo (alt)",q:"Shangri-La Colombo hotel"},
+      {n:"Galle Face Hotel (heritage, alt)",q:"Galle Face Hotel Colombo"}],
+    eat:[
+      {n:"Ministry of Crab (book ahead)",q:"Ministry of Crab Colombo"},
+      {n:"Upali's by Nawaloka (authentic Sri Lankan)",q:"Upalis by Nawaloka Colombo"},
+      {n:"Raja Bojun (buffet of local dishes)",q:"Raja Bojun Colombo"},
+      {n:"The Gallery Café",q:"The Gallery Cafe Colombo"},
+      {n:"Galle Face Green street eats (isso vadai)",q:"Galle Face Green street food Colombo"}],
+    see:[
+      {n:"Gangaramaya Temple & Seema Malaka",q:"Gangaramaya Temple Colombo"},
+      {n:"Galle Face Green (sunset)",q:"Galle Face Green Colombo"},
+      {n:"Pettah Market & Red Mosque",q:"Jami Ul-Alfar Mosque Pettah Colombo"},
+      {n:"Lotus Tower & Port City",q:"Lotus Tower Colombo"},
+      {n:"Negombo beach & fish market (near Pegasus Reef)",q:"Negombo Beach"}]},
+  kandy:{ label:"Kandy",
+    stay:[
+      {n:"Queens Mount Hotel (Kandy)",q:"Queens Mount Hotel Kandy",booked:true},
+      {n:"Earl's Regency (alt, pool)",q:"Earls Regency Hotel Kandy"},
+      {n:"Mahaweli Reach (alt, riverside)",q:"Mahaweli Reach Hotel Kandy"}],
+    eat:[
+      {n:"Mandiya (home-style rice & curry — go early)",q:"Mandiya restaurant Kandy"},
+      {n:"Hela Bojun Hala (local food court)",q:"Hela Bojun Hala Kandy"},
+      {n:"Balaji Dosai (South Indian, veg)",q:"Balaji Dosai Kandy"},
+      {n:"Devon Restaurant & Bakery",q:"Devon Restaurant Kandy"}],
+    see:[
+      {n:"Dalada Maligawa — Temple of the Sacred Tooth",q:"Temple of the Sacred Tooth Relic Kandy"},
+      {n:"Kandy Lake",q:"Kandy Lake"},
+      {n:"Kandy cultural dance show",q:"Kandyan Cultural Dance Show Kandy"},
+      {n:"Bahirawakanda Buddha viewpoint",q:"Bahirawakanda Vihara Buddha Statue Kandy"}]},
+  sigiriya:{ label:"Sigiriya & Dambulla",
+    stay:[
+      {n:"Cassendra Resort (Sigiriya)",q:"Cassendra Resort Sigiriya",booked:true},
+      {n:"Aliya Resort & Spa (alt, Sigiriya-view pool)",q:"Aliya Resort and Spa Sigiriya"},
+      {n:"Jetwing Lake (alt, Dambulla)",q:"Jetwing Lake Dambulla"}],
+    eat:[
+      {n:"Your hotel (Cassendra Resort)",q:"Cassendra Resort Sigiriya"},
+      {n:"Dambulla town rice & curry",q:"rice and curry Dambulla"},
+      {n:"Water Garden / Vil Uyana (refined, alt)",q:"Water Garden Sigiriya restaurant"}],
+    see:[
+      {n:"Sigiriya Rock Fortress (climb ~4 PM / sunset)",q:"Sigiriya Rock Fortress"},
+      {n:"Pidurangala Rock (easier climb, best view)",q:"Pidurangala Rock Sigiriya"},
+      {n:"Dambulla Cave Temple",q:"Dambulla Royal Cave Temple"}]},
+  trinco:{ label:"Trincomalee (Uppuveli)",
+    stay:[
+      {n:"Uppuveli Beach Resort (Trincomalee)",q:"Uppuveli Beach Resort Trincomalee",booked:true},
+      {n:"Trinco Blu by Cinnamon (alt, Uppuveli)",q:"Trinco Blu by Cinnamon"},
+      {n:"Jungle Beach by Uga (alt, luxury)",q:"Jungle Beach by Uga Escapes Trincomalee"}],
+    eat:[
+      {n:"Rice 'n' Curry (kottu & devilled chicken)",q:"Rice n Curry restaurant Trincomalee"},
+      {n:"Fernando's Beach Bar (Uppuveli)",q:"Fernandos Beach Bar Uppuveli Trincomalee"},
+      {n:"NINA Restaurant (breakfast)",q:"Nina Restaurant Uppuveli"},
+      {n:"Eastern seafood & spicy kool",q:"seafood restaurant Trincomalee"}],
+    see:[
+      {n:"Koneswaram Temple & Fort Frederick",q:"Koneswaram Temple Trincomalee"},
+      {n:"Kanniya Hot Springs",q:"Kanniya Hot Springs Trincomalee"},
+      {n:"Uppuveli & Nilaveli beaches",q:"Uppuveli Beach Trincomalee"},
+      {n:"Snorkelling (sea conditions permitting)",q:"Pigeon Island National Park"}]},
+  pasikudah:{ label:"Pasikudah",
+    stay:[
+      {n:"Amaya Beach Passikudah",q:"Amaya Beach Passikudah",booked:true},
+      {n:"Maalu Maalu Resort & Spa (alt)",q:"Maalu Maalu Resort Pasikudah"},
+      {n:"Uga Bay by Uga Escapes (alt)",q:"Uga Bay Pasikudah"},
+      {n:"Anilana Pasikudah (alt)",q:"Anilana Pasikudah"}],
+    eat:[
+      {n:"Your resort (Amaya Beach)",q:"Amaya Beach Passikudah"},
+      {n:"Maalu Maalu beachfront dining",q:"Maalu Maalu Resort Pasikudah restaurant"},
+      {n:"Local seafood in Kalkudah / Valaichchenai",q:"seafood restaurant Kalkudah"}],
+    see:[
+      {n:"Pasikudah Bay (shallow, calm swim)",q:"Pasikudah Beach"},
+      {n:"Kalkudah Beach (next bay)",q:"Kalkudah Beach"},
+      {n:"Reef snorkelling / water sports",q:"Pasikudah Bay snorkeling"},
+      {n:"Batticaloa day trip (lagoon, lighthouse)",q:"Batticaloa Lighthouse"}]},
+  polonnaruwa:{ label:"Polonnaruwa",
+    stay:[
+      {n:"Agbo Resort (Polonnaruwa)",q:"Agbo Resort Polonnaruwa",booked:true},
+      {n:"Deer Park Hotel, Giritale (alt, pool)",q:"Deer Park Hotel Giritale"},
+      {n:"Hotel Sudu Araliya (alt, lake views)",q:"Hotel Sudu Araliya Polonnaruwa"}],
+    eat:[
+      {n:"Priyamali Gedara (rice & curry buffet)",q:"Priyamali Gedara Polonnaruwa"},
+      {n:"Your hotel (Agbo Resort)",q:"Agbo Resort Polonnaruwa"},
+      {n:"Roadside rice & curry (lunch packet)",q:"rice and curry Polonnaruwa"}],
+    see:[
+      {n:"Gal Vihara (rock Buddhas)",q:"Gal Vihara Polonnaruwa"},
+      {n:"The Quadrangle & Vatadage",q:"Polonnaruwa Vatadage"},
+      {n:"Rankoth Vehera & Lankatilaka",q:"Rankoth Vehera Polonnaruwa"},
+      {n:"Parakrama Samudra (cycle the ruins)",q:"Parakrama Samudra Polonnaruwa"}]},
+  ella:{ label:"Ella",
+    stay:[
+      {n:"Misty Hills Hotel (Ella)",q:"Misty Hills Hotel Ella",booked:true},
+      {n:"98 Acres Resort & Spa (alt, iconic view)",q:"98 Acres Resort and Spa Ella"},
+      {n:"EKHO Ella (alt, pool)",q:"EKHO Ella"}],
+    eat:[
+      {n:"Matey Hut (famous rice & curry)",q:"Matey Hut Ella"},
+      {n:"Cafe Chill (rooftop, burgers & local)",q:"Cafe Chill Ella"},
+      {n:"AK Ristoro / The Barn (Italian & pizza)",q:"AK Ristoro Ella"},
+      {n:"Café C Ella & fresh curd stalls",q:"Cafe C Ella"}],
+    see:[
+      {n:"Little Adam's Peak (easy hike)",q:"Little Adams Peak Ella"},
+      {n:"Nine Arch Bridge (time a train)",q:"Nine Arch Bridge Ella"},
+      {n:"Ravana Falls & waterfalls",q:"Ravana Falls Ella"},
+      {n:"Tea-country walking trails",q:"Ella walking trails"}]}
+};
+const SEED_DAYS = [
+  {c:"col", z:"colombo", city:"Colombo", cur:"LKR", title:"Arrive Colombo (after midnight)", hotel:"ICT Rathnadeepa", acts:[
+    "Land Colombo (CMB) ~01:55 — QR658 via Doha","Transfer to ICT Rathnadeepa & sleep in","No travel — recover from the flight","Family time"], notes:"Don & family land after midnight. Easy first day."},
+  {c:"col", z:"colombo", city:"Colombo", cur:"LKR", title:"🎉 50th Birthday party", hotel:"ICT Rathnadeepa", acts:[
+    "No travel","Relax / settle into the time zone","🎉 50th birthday party with your brother"]},
+  {c:"tour", z:"kandy", city:"Colombo → Kandy", cur:"LKR", title:"Drive to Kandy · Dalada Maligawa", hotel:"Queens Mount Hotel", acts:[
+    "Depart ICT Rathnadeepa after breakfast","Drive Colombo → Kandy (~3–4 hr)","Visit Dalada Maligawa (Temple of the Sacred Tooth)","Check in Queens Mount Hotel"], exps:[
+    {cat:"Activities",desc:"(est.) Temple of the Tooth entry ×4",cur:"USD",amt:40}]},
+  {c:"tour", z:"sigiriya", city:"Kandy → Sigiriya", cur:"LKR", title:"Dambulla + climb Sigiriya Rock", hotel:"Cassendra Resort", acts:[
+    "Leave after breakfast, Kandy → Sigiriya (~2.5–3 hr)","Dambulla Cave Temple en route","Climb Sigiriya Rock — go ~4 PM for cooler air & sunset","Check in Cassendra Resort"], notes:"Big day. If the full Sigiriya climb is too much in the heat, Pidurangala Rock is shorter with an even better view of Sigiriya.", exps:[
+    {cat:"Activities",desc:"(est.) Dambulla caves entry ×4",cur:"USD",amt:40},
+    {cat:"Activities",desc:"(est.) Sigiriya Rock entry ×4 (foreigner)",cur:"USD",amt:120}]},
+  {c:"tour", z:"trinco", city:"Sigiriya → Trincomalee", cur:"LKR", title:"To Trinco · grandparents · Christmas Eve", hotel:"Uppuveli Beach Resort", acts:[
+    "Drive Sigiriya → Trincomalee (~2.5 hr)","Visit grandparents' house","Kanniya hot springs","Check in Uppuveli Beach Resort (2 nights)"]},
+  {c:"tour", z:"trinco", city:"Trincomalee", cur:"LKR", title:"🎄 Christmas in Trinco", hotel:"Uppuveli Beach Resort", acts:[
+    "No travel","Lunch with relatives","Snorkelling (sea conditions permitting)","🎄 Christmas"], notes:"East-coast NE monsoon in late Dec — seas can be rough and snorkelling limited. Have a relatives/indoor backup."},
+  {c:"tour", z:"pasikudah", city:"Trincomalee → Pasikudah", cur:"LKR", title:"Beach day at Pasikudah", hotel:"Amaya Beach Resort", acts:[
+    "Drive Trinco → Pasikudah (~2 hr)","Beach day out at the calm, shallow bay","Town walk","Check in Amaya Beach Resort (Passikudah)"]},
+  {c:"tour", z:"polonnaruwa", city:"Pasikudah → Polonnaruwa", cur:"LKR", title:"Ancient city of Polonnaruwa", hotel:"Agbo Resort", acts:[
+    "Drive Pasikudah → Polonnaruwa (~1.5 hr)","Visit the ancient city — Gal Vihara, Vatadage (bicycles are ideal)","Check in Agbo Resort"], exps:[
+    {cat:"Activities",desc:"(est.) Polonnaruwa ancient city ×4",cur:"USD",amt:100}]},
+  {c:"tour", z:"ella", city:"Polonnaruwa → Ella", cur:"LKR", title:"Drive to Ella · Little Adam's & Nine Arches", hotel:"Misty Hills Hotel", acts:[
+    "Leave after breakfast, Polonnaruwa → Ella (~5–6 hr up into the hills)","Little Adam's Peak climb","Nine Arch Bridge","Waterfalls & walking trails","Check in Misty Hills Hotel (2 nights)"], notes:"Leave early — long hill drive."},
+  {c:"tour", z:"ella", city:"Ella", cur:"LKR", title:"Enjoy Ella", hotel:"Misty Hills Hotel", acts:[
+    "No travel","More of Ella — tea country, Ravana Falls","Nine Arch train / walking trails","Relax"], notes:"Cool evenings up here — bring a light jacket."},
+  {c:"col", z:"colombo", city:"Ella → Colombo", cur:"LKR", title:"Drive back to Colombo", hotel:"Pegasus Reef Hotel", acts:[
+    "Leave after breakfast, Ella → Colombo (~5–6 hr)","Check in Pegasus Reef Hotel (Wattala, beachside — 3 nights)","Relax by the beach / pool"], notes:"Longest drive down from the hills — leave early."},
+  {c:"col", z:"colombo", city:"Colombo (Wattala)", cur:"LKR", title:"🎆 New Year's Eve", hotel:"Pegasus Reef Hotel", acts:[
+    "No travel","Beach / pool at Pegasus Reef","Enjoy the 31st night with family","🎆 New Year's Eve"]},
+  {c:"col", z:"colombo", city:"Colombo (Wattala)", cur:"LKR", title:"Last day · fly out tonight", hotel:"Pegasus Reef Hotel", acts:[
+    "No travel","Rest, repack & last shopping","Flying out at midnight — transfer to airport (CMB ~20–30 min)"], notes:"Flight is 03:25 on Jan 2 — leave ~midnight. Arrange a late checkout on the 1st."},
+  {c:"tr", z:null, city:"Colombo → Toronto", cur:"LKR", title:"✈️ Fly home", hotel:"", acts:[
+    "Depart Colombo 03:25 — QR659 → Doha","Doha connection 2h 35m","Doha → Toronto 08:30, arrive 14:40 (Jan 2)","Nale & Thara family fly out of Colombo"]}
+];
+const PREPAID = [
+  {date:"Dec 18 → Jan 2", flight:"Toronto ⇄ Colombo · Qatar Airways (QR768/658 · QR659/767)", who:"All 4", cad:10505.68}
+];
+const START = new Date(2026,11,20);
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const COUNTRY_NAME={col:"Colombo",tour:"The tour",tr:"Transit"};
+const FLAG={col:"🏙 Colombo",tour:"🛕 Tour",tr:"✈️ Transit"};
+const CUR_SYMBOL={LKR:"Rs ",CAD:"C$",USD:"$"};
+let state = null;
+const LS_KEY = "rup_srilanka_tracker_final";
+const SEED_VERSION = 6;
+function freshState(){
+  const days = SEED_DAYS.map((d,i)=>{
+    const dt=new Date(START); dt.setDate(START.getDate()+i);
+    return {
+      dayNum:i+1,
+      dateISO:dt.toISOString().slice(0,10),
+      label:`${WD[dt.getDay()]}, ${MO[dt.getMonth()]} ${dt.getDate()}`,
+      country:d.c, zone:d.z||null, city:d.city, title:d.title, cur:d.cur, hotel:d.hotel||"",
+      acts:d.acts.map(t=>({text:t,done:false})),
+      exps:(d.exps||[]).map(e=>({...e})),
+      notes:d.notes||""
+    };
+  });
+  return { baseCur:"USD", budget:"", rates:{...DEFAULT_RATES}, prepaid:PREPAID.map(p=>({...p})), tried:{}, seedVer:SEED_VERSION, days };
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ state=JSON.parse(raw); mergeMissing(); return; }
+  }catch(e){ document.getElementById("savePill").textContent="Autosave off (using backups)"; }
+  state=freshState();
+}
+function mergeMissing(){
+  if(!state.rates) state.rates={...DEFAULT_RATES};
+  if(!state.days) state.days=freshState().days;
+  if(state.baseCur==null) state.baseCur="USD";
+  if(!state.tried) state.tried={};
+  state.days.forEach((d,i)=>{ if(d.zone===undefined && SEED_DAYS[i]) d.zone=SEED_DAYS[i].z||null; if(d.hotel===undefined && SEED_DAYS[i]) d.hotel=SEED_DAYS[i].hotel||""; });
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+function toUSD(amt,cur){ const r=state.rates[cur]; return (parseFloat(amt)||0)*(r||0); }
+function toBase(usd){ const b=state.baseCur; return usd/(state.rates[b]||1); }
+function fmtBase(usd){
+  const b=state.baseCur, v=toBase(usd);
+  return CUR_SYMBOL[b]+v.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+function fmtBase2(usd){
+  const b=state.baseCur, v=toBase(usd);
+  return CUR_SYMBOL[b]+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function dayTotalUSD(day){ return day.exps.reduce((s,e)=>s+toUSD(e.amt,e.cur),0); }
+function prepaidUSD(){ return state.prepaid.reduce((s,p)=>s+toUSD(p.cad,"CAD"),0); }
+function groundUSD(){ return state.days.reduce((s,d)=>s+dayTotalUSD(d),0); }
+function catTotals(){
+  const m={}; CATS.forEach(c=>m[c.k]=0);
+  state.days.forEach(d=>d.exps.forEach(e=>{ m[e.cat]=(m[e.cat]||0)+toUSD(e.amt,e.cur); }));
+  m["Flights"]=(m["Flights"]||0)+prepaidUSD();
+  return m;
+}
+function legTotals(){
+  const m={Colombo:0,"The tour":0,Transit:0};
+  state.days.forEach(d=>{ m[COUNTRY_NAME[d.country]]+=dayTotalUSD(d); });
+  m.Transit+=prepaidUSD();
+  return m;
+}
+function renderCountdown(){
+  const el=document.getElementById("countdown"); if(!el) return;
+  const target=new Date("2026-12-20T01:55:00+05:30");
+  const now=new Date();
+  let diff=target-now;
+  if(diff<=0){ el.textContent="🌴 You're in Sri Lanka — enjoy!"; return; }
+  const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000);
+  el.textContent=`✈️ Landing in Colombo in ${d} days, ${h} hours`;
+}
+function renderHotels(){
+  const seen=new Set(), rows=[];
+  state.days.forEach(d=>{
+    if(d.hotel && !seen.has(d.hotel)){
+      seen.add(d.hotel);
+      const z=SEEEAT[d.zone];
+      let q=d.hotel+" Sri Lanka";
+      if(z&&z.stay){ const m=z.stay.find(s=>s.booked); if(m) q=m.q; }
+      rows.push(`<tr><td style="white-space:nowrap">${d.label.split(", ")[1]||d.label}</td><td>${escapeHtml(d.city)}</td><td><a href="${gmapQ(q)}" target="_blank" rel="noopener">${escapeHtml(d.hotel)}</a></td></tr>`);
+    }
+  });
+  const tb=document.getElementById("hotelBody"); if(tb) tb.innerHTML=rows.join("");
+}
+function renderSummary(){
+  const ground=groundUSD(), pre=prepaidUSD(), total=ground+pre;
+  const budgetBaseNum=parseFloat(state.budget)||0;
+  const budgetUSD=budgetBaseNum*(state.rates[state.baseCur]||1);
+  const remainUSD=budgetUSD-total;
+  const nDays=state.days.length;
+  const cards=[
+    {lab:"Total spend",val:fmtBase(total),sub:state.baseCur},
+    {lab:"On the ground",val:fmtBase(ground),sub:"food, stays, activities…"},
+    {lab:"Prepaid flights",val:fmtBase(pre),sub:"Qatar Airways ×4"},
+    {lab:"Avg / day",val:fmtBase(ground/(nDays||1)),sub:"ground only"},
+  ];
+  if(budgetBaseNum>0){
+    cards.push({lab:"Budget left",val:fmtBase(remainUSD),sub:remainUSD<0?"over budget":"remaining",neg:remainUSD<0});
+  }
+  document.getElementById("statCards").innerHTML=cards.map(c=>
+    `<div class="stat"><div class="lab">${c.lab}</div><div class="val" style="${c.neg?'color:var(--bad)':''}">${c.val}</div><div class="lab" style="text-transform:none;letter-spacing:0">${c.sub}</div></div>`
+  ).join("");
+  const cm=catTotals(); const cmax=Math.max(1,...Object.values(cm));
+  document.getElementById("catBars").innerHTML=CATS.map(c=>{
+    const v=cm[c.k]||0; const w=(v/cmax*100).toFixed(1);
+    return `<div class="bar"><div class="nm">${c.e} ${c.k}</div><div class="track"><div class="fill" style="width:${w}%;background:${c.c}"></div></div><div class="amt">${fmtBase(v)}</div></div>`;
+  }).join("");
+  const lm=legTotals(); const lmax=Math.max(1,...Object.values(lm));
+  const legColor={Colombo:"var(--col)","The tour":"var(--tour)",Transit:"var(--transit)"};
+  document.getElementById("legBars").innerHTML=Object.keys(lm).map(k=>{
+    const v=lm[k]; const w=(v/lmax*100).toFixed(1);
+    return `<div class="bar"><div class="nm">${k}</div><div class="track"><div class="fill" style="width:${w}%;background:${legColor[k]}"></div></div><div class="amt">${fmtBase(v)}</div></div>`;
+  }).join("");
+}
+function renderPrepaid(){
+  const tb=document.getElementById("prepaidBody");
+  tb.innerHTML=state.prepaid.map((p,i)=>
+    `<tr>
+      <td>${p.date}</td>
+      <td>${p.flight}</td>
+      <td class="tag-who">${p.who}</td>
+      <td class="num">C$<input class="amt-in" style="width:96px;display:inline-block" type="number" step="0.01" value="${p.cad}" onchange="editPrepaid(${i},this.value)"></td>
+      <td class="num">${fmtBase(toUSD(p.cad,"CAD"))}</td>
+    </tr>`).join("");
+  const totCad=state.prepaid.reduce((s,p)=>s+(parseFloat(p.cad)||0),0);
+  document.getElementById("prepaidCAD").textContent="C$"+totCad.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("prepaidBase").textContent=fmtBase(prepaidUSD());
+}
+function curOptions(sel){
+  return ["LKR","CAD","USD"].map(c=>`<option value="${c}" ${c===sel?"selected":""}>${CUR_SYMBOL[c].trim()} ${c}</option>`).join("");
+}
+function catOptions(sel){
+  return CATS.map(c=>`<option value="${c.k}" ${c.k===sel?"selected":""}>${c.e} ${c.k}</option>`).join("");
+}
+function gmapQ(q){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
+function seItemLi(zoneKey,type,ii,it){
+  const key = zoneKey+"|"+type+"|"+ii;
+  const on = !!state.tried[key];
+  const badge = (type==='stay'&&it.booked)?' <span class="booked">BOOKED</span>':'';
+  return `<li class="${on?'tried':''}">
+    <input type="checkbox" data-k="${key}" ${on?'checked':''} onchange="toggleTried(this)" title="mark done">
+    <span class="se-txt"><span class="se-nm"><a href="${gmapQ(it.q)}" target="_blank" rel="noopener">${it.n}</a></span>${badge}</span>
+  </li>`;
+}
+function seCol(title,emoji,zoneKey,items,type){
+  const lis=items.map((it,ii)=>seItemLi(zoneKey,type,ii,it)).join("");
+  return `<div class="se-col"><h4>${emoji} ${title}</h4><ul>${lis}</ul></div>`;
+}
+function seeEatBlock(di, zoneKey){
+  const z = SEEEAT[zoneKey];
+  if(!z) return "";
+  return `<details class="seeeat">
+    <summary>🍛 See, eat &amp; stay — ${z.label}</summary>
+    <div class="se-body">
+      ${seCol("Stay","🏨",zoneKey,z.stay||[],"stay")}
+      ${seCol("Eat","🍽️",zoneKey,z.eat,"eat")}
+      ${seCol("See","📸",zoneKey,z.see,"see")}
+    </div>
+  </details>`;
+}
+function renderSeeGuide(){
+  const seen=new Set(), order=[];
+  SEED_DAYS.forEach(d=>{ if(d.z && !seen.has(d.z)){ seen.add(d.z); order.push(d.z); } });
+  document.getElementById("seGuide").innerHTML = order.map(zk=>{
+    const z=SEEEAT[zk];
+    return `<details class="se-group seeeat">
+      <summary>${z.label}</summary>
+      <div class="se-body">
+        ${seCol("Stay","🏨",zk,z.stay||[],"stay")}
+        ${seCol("Eat","🍽️",zk,z.eat,"eat")}
+        ${seCol("See","📸",zk,z.see,"see")}
+      </div>
+    </details>`;
+  }).join("");
+}
+function renderDays(){
+  const box=document.getElementById("days");
+  box.innerHTML=state.days.map((d,di)=>{
+    const cc="country-"+d.country;
+    const flag=FLAG[d.country]||"";
+    const dtot=dayTotalUSD(d);
+    const hotelHtml=d.hotel?`<div class="hotel">${escapeHtml(d.hotel)}<small>stay</small></div>`:`<div class="hotel"><small>&nbsp;</small></div>`;
+    const acts=d.acts.map((a,ai)=>
+      `<li class="${a.done?'done':''}">
+        <input type="checkbox" ${a.done?'checked':''} onchange="toggleAct(${di},${ai},this.checked)">
+        <span class="txt" contenteditable="true" onblur="editAct(${di},${ai},this.textContent)">${escapeHtml(a.text)}</span>
+        <button class="mini ghost no-print" onclick="delAct(${di},${ai})" title="remove">✕</button>
+      </li>`).join("");
+    const rows=d.exps.map((e,ei)=>
+      `<tr>
+        <td style="width:34%"><span class="cat-pill" style="background:${catColor(e.cat)}"></span>
+          <select onchange="editExp(${di},${ei},'cat',this.value)">${catOptions(e.cat)}</select></td>
+        <td><input value="${escapeAttr(e.desc)}" placeholder="description" onchange="editExp(${di},${ei},'desc',this.value)"></td>
+        <td style="width:74px"><select onchange="editExp(${di},${ei},'cur',this.value)">${curOptions(e.cur)}</select></td>
+        <td style="width:96px"><input class="amt-in" type="number" step="0.01" value="${e.amt}" placeholder="0" onchange="editExp(${di},${ei},'amt',this.value)"></td>
+        <td class="num" style="width:78px">${fmtBase2(toUSD(e.amt,e.cur))}</td>
+        <td style="width:26px"><button class="mini ghost no-print" onclick="delExp(${di},${ei})">✕</button></td>
+      </tr>`).join("");
+    const noteHtml = d.notes ? `<div class="note" style="margin-top:12px">${escapeHtml(d.notes)}</div>` : "";
+    const hotelLine = d.hotel ? `<div class="subh">Hotel</div><div style="font-size:14px;margin-bottom:4px">🏨 <b>${escapeHtml(d.hotel)}</b> <span class="booked">BOOKED</span></div>` : "";
+    return `<div class="day ${cc}" data-country="${d.country}">
+      <div class="head" onclick="toggleDay(this)">
+        <div class="daynum">${d.dayNum}<small>DAY</small></div>
+        <div class="meta">
+          <div class="t">${d.label} · ${escapeHtml(d.city)}</div>
+          <div class="s">${escapeHtml(d.title)} <span class="flagtag">${flag}</span></div>
+        </div>
+        ${hotelHtml}
+        <span class="caret">▶</span>
+      </div>
+      <div class="body">
+        <div class="subh">What to do</div>
+        <ul class="acts">${acts}<li style="border:none"><button class="mini no-print" onclick="addAct(${di})">＋ add activity</button></li></ul>
+        ${hotelLine}
+        ${seeEatBlock(di, d.zone)}
+        ${noteHtml}
+        <div class="subh">Expenses</div>
+        <table class="exp">
+          <thead><tr><th>Category</th><th>Description</th><th>Cur</th><th class="amt-in">Amount</th><th class="num">≈ ${state.baseCur}</th><th></th></tr></thead>
+          <tbody>${rows||""}</tbody>
+        </table>
+        <button class="mini primary no-print" style="margin-top:8px" onclick="addExp(${di})">＋ add expense</button>
+        <textarea class="notes" placeholder="Your notes for the day…" onchange="editNotes(${di},this.value)">${escapeHtml(d.userNotes||"")}</textarea>
+      </div>
+    </div>`;
+  }).join("");
+}
+function renderRatesUI(){
+  document.getElementById("baseCur").value=state.baseCur;
+  document.getElementById("budget").value=state.budget;
+  document.getElementById("rateLKR").value=state.rates.LKR;
+  document.getElementById("rateCAD").value=state.rates.CAD;
+  const usdPerLKR=state.rates.LKR, usdPerCAD=state.rates.CAD;
+  document.getElementById("rateNote").innerHTML=
+    `Defaults as of ${RATE_DATE} (mid-market): 1 USD ≈ Rs ${(1/usdPerLKR).toFixed(1)} · C$${(1/usdPerCAD).toFixed(4)}. Edit anytime — all conversions update instantly.`;
+}
+function renderAll(){ renderCountdown(); renderRatesUI(); renderSummary(); renderHotels(); renderPrepaid(); renderSeeGuide(); renderDays(); }
+function toggleDay(el){ el.parentElement.classList.toggle("open"); }
+function expandAll(open){ document.querySelectorAll(".day").forEach(d=>d.classList.toggle("open",open)); }
+function filterDays(f){
+  document.querySelectorAll(".day").forEach(d=>{
+    const cty=d.getAttribute("data-country");
+    d.style.display=(f==="all"||cty===f)?"":"none";
+  });
+}
+function toggleAct(di,ai,v){ state.days[di].acts[ai].done=v; commit(false); }
+function editAct(di,ai,t){ state.days[di].acts[ai].text=t.trim(); save(); }
+function addAct(di){ state.days[di].acts.push({text:"New activity",done:false}); commit(); }
+function delAct(di,ai){ state.days[di].acts.splice(ai,1); commit(); }
+function editNotes(di,v){ state.days[di].userNotes=v; save(); }
+function toggleTried(el){
+  const k=el.dataset.k, v=el.checked;
+  state.tried[k]=v; save();
+  const sel='input[data-k="'+((window.CSS&&CSS.escape)?CSS.escape(k):k)+'"]';
+  document.querySelectorAll(sel).forEach(cb=>{ cb.checked=v; const li=cb.closest("li"); if(li) li.classList.toggle("tried",v); });
+}
+function addExp(di){
+  const d=state.days[di];
+  d.exps.push({cat:"Food",desc:"",cur:d.cur||"LKR",amt:""});
+  commit();
+}
+function editExp(di,ei,k,v){ state.days[di].exps[ei][k]=v; commit(false); }
+function delExp(di,ei){ state.days[di].exps.splice(ei,1); commit(); }
+function editPrepaid(i,v){ state.prepaid[i].cad=parseFloat(v)||0; commit(false); }
+function commit(rerenderDays=true){
+  save();
+  renderSummary(); renderPrepaid();
+  if(rerenderDays){
+    const openIdx=[...document.querySelectorAll(".day")].map((d,i)=>d.classList.contains("open")?i:-1).filter(i=>i>=0);
+    const openSE=[...document.querySelectorAll(".day")].map((d,i)=>d.querySelector(".seeeat[open]")?i:-1).filter(i=>i>=0);
+    renderDays();
+    const daysEls=document.querySelectorAll(".day");
+    openIdx.forEach(i=>daysEls[i]&&daysEls[i].classList.add("open"));
+    openSE.forEach(i=>{const s=daysEls[i]&&daysEls[i].querySelector(".seeeat"); if(s) s.open=true;});
+  } else {
+    document.querySelectorAll(".day").forEach((el,i)=>{
+      const t=el.querySelector(".dtot"); if(t&&t.childNodes[0]) t.childNodes[0].nodeValue=fmtBase(dayTotalUSD(state.days[i]));
+    });
+  }
+}
+document.getElementById("baseCur").addEventListener("change",e=>{state.baseCur=e.target.value;commit();});
+document.getElementById("budget").addEventListener("input",e=>{state.budget=e.target.value;save();renderSummary();});
+["rateLKR","rateCAD"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",e=>{
+    const cur=id.replace("rate",""); state.rates[cur]=parseFloat(e.target.value)||0; commit();
+  });
+});
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="srilanka-trip-tracker-final-backup.json";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+function importJSON(input){
+  const f=input.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ state=JSON.parse(rd.result); mergeMissing(); save(); renderAll(); alert("Backup loaded."); }
+    catch(e){ alert("Could not read that file."); } input.value=""; };
+  rd.readAsText(f);
+}
+function resetAll(){
+  if(confirm("Reset everything to the default itinerary? Your logged expenses will be cleared. (Consider saving a backup first.)")){
+    state=freshState(); save(); renderAll();
+  }
+}
+function escapeHtml(s){return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function escapeAttr(s){return (s||"").replace(/"/g,"&quot;").replace(/[<>]/g,c=>({"<":"&lt;",">":"&gt;"}[c]));}
+load(); renderAll();
+setInterval(renderCountdown,60000);
+</script>
+</body>
+</html>
