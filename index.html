@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sri Lanka Trip 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f5f7f4;color:#20302f;line-height:1.55;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#0d5c63 0%,#1a8f99 55%,#e0912f 130%);color:#fff;padding:48px 20px 40px;text-align:center}
+.hero h1{font-family:Georgia,serif;font-size:34px;margin-bottom:10px}
+.hero p{font-size:16px;opacity:.95;max-width:620px;margin:0 auto 6px}
+.hero .cd{margin-top:16px;display:inline-block;background:rgba(224,145,47,.3);border:1px solid rgba(244,184,96,.5);padding:7px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.card{display:block;background:#fff;border:1px solid #e6e3d8;border-radius:16px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(8,63,69,.08);transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(8,63,69,.14)}
+.card .ic{font-size:34px}
+.card h2{font-family:Georgia,serif;font-size:21px;color:#0d5c63;margin:10px 0 6px}
+.card p{font-size:14px;color:#6d7d7c}
+.card .go{margin-top:12px;display:inline-block;font-size:13px;font-weight:700;color:#e0912f}
+.foot{text-align:center;color:#6d7d7c;font-size:12.5px;margin-top:34px}
+.route{background:#fff;border:1px solid #e6e3d8;border-radius:14px;padding:16px 18px;margin-top:22px;font-size:14px}
+.route b{color:#0d5c63}
+</style></head>
+<body>
+<div class="hero">
+<h1>🇱🇰 Sri Lanka Trip 2026</h1>
+<p>The Rupasinghe family holiday · Dec 20, 2026 – Jan 2, 2027</p>
+<p style="font-size:14px;opacity:.9">Colombo → Kandy → Sigiriya → Trincomalee → Pasikudah → Polonnaruwa → Ella → Colombo</p>
+<div class="cd" id="cd"></div>
+</div>
+<div class="wrap">
+<div class="cards">
+<a class="card" href="tracker.html"><div class="ic">🗓️</div><h2>Day-by-day tracker</h2><p>The full 14-day plan with your booked hotels, what to do each day, see &amp; eat, flights and an expense log.</p><span class="go">Open the tracker →</span></a>
+<a class="card" href="map.html"><div class="ic">🗺️</div><h2>See, eat &amp; stay map</h2><p>Each stop with your hotel, top sights, where to eat and a live Google map.</p><span class="go">Open the map →</span></a>
+</div>
+<div class="route">✈️ <b>Flights:</b> Qatar Airways (PNR 7UNQ4X) · depart Toronto Dec 18 20:10 · land Colombo Dec 20 01:55 · fly home Jan 2 03:25, arrive Toronto 14:40.</div>
+<p class="foot">Rupasinghe family trip · bookmark &amp; share.</p>
+</div>
+<script>
+function cd(){var t=new Date("2026-12-20T01:55:00+05:30"),n=new Date(),d=t-n,e=document.getElementById("cd");if(d<=0){e.textContent="🌴 You're in Sri Lanka — enjoy!";return}var a=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5);e.textContent="✈️ Landing in Colombo in "+a+" days, "+h+" hours"}cd();setInterval(cd,6e4);
+</script>
+</body></html>
